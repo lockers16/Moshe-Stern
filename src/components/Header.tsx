@@ -123,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   גלריית אירועים
                 </button>
 
-                {/* המלצות וביקורות להנחיות */}
+                {/* המלצות להנחיות */}
                 <button
                   onClick={() => handleNavClick('hosting-reviews')}
                   className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   }`}
                 >
                   <MessageSquareQuote className="w-3.5 h-3.5 text-[#ffdad5]" />
-                  <span>המלצות וביקורות</span>
+                  <span>המלצות</span>
                 </button>
 
                 {/* Switch button to Speeches - Glass / Semi-transparent style */}
@@ -172,19 +172,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   <span>כתיבת תוכן ונאומים</span>
                 </button>
 
-                {/* דוגמאות לנאומים */}
-                <button
-                  onClick={() => handleNavClick('speeches-full')}
-                  className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                    activeTab === 'speeches-full'
-                      ? 'bg-white/20 text-white font-bold shadow-xs underline decoration-white decoration-2 underline-offset-4'
-                      : 'text-white/90 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  דוגמאות לנאומים
-                </button>
-
-                {/* המלצות וביקורות לנאומים */}
+                {/* המלצות לנאומים */}
                 <button
                   onClick={() => handleNavClick('speeches-reviews')}
                   className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
@@ -194,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   }`}
                 >
                   <MessageSquareQuote className="w-3.5 h-3.5 text-white/90" />
-                  <span>המלצות וביקורות</span>
+                  <span>המלצות</span>
                 </button>
 
                 {/* Switch button to Hosting - Glass / Semi-transparent style */}
@@ -329,7 +317,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   activeTab === 'hosting-reviews' ? 'bg-white/25 text-white font-bold' : 'text-white/90 hover:bg-white/10'
                 }`}
               >
-                <span>המלצות וביקורות להנחיות</span>
+                <span>המלצות להנחיות</span>
                 <MessageSquareQuote className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -349,21 +337,12 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 <Pencil className="w-3.5 h-3.5" />
               </button>
               <button
-                onClick={() => handleNavClick('speeches-full')}
-                className={`w-full text-right px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between ${
-                  activeTab === 'speeches-full' ? 'bg-white/25 text-white font-bold' : 'text-white/90 hover:bg-white/10'
-                }`}
-              >
-                <span>דוגמאות לנאומים</span>
-                <ArrowLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
                 onClick={() => handleNavClick('speeches-reviews')}
                 className={`w-full text-right px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between ${
                   activeTab === 'speeches-reviews' ? 'bg-white/25 text-white font-bold' : 'text-white/90 hover:bg-white/10'
                 }`}
               >
-                <span>המלצות וביקורות לנאומים</span>
+                <span>המלצות לנאומים</span>
                 <MessageSquareQuote className="w-3.5 h-3.5" />
               </button>
             </div>

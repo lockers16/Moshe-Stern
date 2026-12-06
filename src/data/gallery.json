@@ -1,6 +1,28 @@
 [
 
   {
+    "id": "yaakovNeeman",
+    "title": "טקס חנוכת רחוב על שם פרופ' יעקב נאמן",
+    "location": "שכונת מורדות ארנונה, ירושלים",
+    "date": "ספטמבר 2026",
+    "description": "",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "hosting/neeman/neeman-1.jpg"
+    ]
+  }
+  ,{
+    "id": "houseOfJustice",
+    "title": "טקס הנחת אבן הפינה להיכל המשפט בירושלים",
+    "location": "רובע הכניסה לעיר וקריית הלאום, ירושלים",
+    "date": "ספטמבר 2023",
+    "description": "טקס הנחת אבן הפינה להיכל המשפט בירושלים, במעמד ראש עיריית ירושלים משה ליאון ונשיאת העליון דאז אסתר חיות",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "hosting/justice/justice-1.jpg"
+    ]
+  }
+  ,{
     "id": "communities-4-2025",
     "title": "טקס מפגש ראשי קהילות וגבאים לקראת ראש השנה תשפ\"ו",
     "location": "עיריית ירושלים, כיכר ספרא",
@@ -40,6 +62,31 @@
     "categories": "טקסים לעיריית ירושלים",
     "images": [
       "/hosting/binyaminElon/elon.jpg"
+    ]
+  },
+  {
+    "id": "shamgar",
+    "title": "טקס חנוכת רחוב לזכרו של שופט בית המשפט העליון מאיר שמגר",
+    "location": "בית המשפט העליון, ירושלים",
+    "date": "מאי 2023",
+    "description": "צילום: ארנון בוסאני",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/shamgar/shamgar-1.jpg",
+      "/hosting/shamgar/shamgar-2.jpg"
+    ]
+  },
+  {
+    "id": "president",
+    "title": "טקס בבית הנשיא במסגרת אירוח ראשי רשויות מכל רחבי הארץ בירושלים",
+    "location": "בית הנשיא, ירושלים",
+    "date": "פברואר 2022",
+    "description": "טקס בבית הנשיא במסגרת יומיים בהם אירחה עיריית ירושלים בשיתוף מרכז השלטון המקומי מעל 100 ראשי רשויות לסיורים בעיר והעשרה.",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/president/president-1.jpg",
+      "/hosting/president/president-2.jpg",
+      "/hosting/president/president-3.jpg"
     ]
   }
 ]

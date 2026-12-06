@@ -1,9 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { Sparkles, BookOpen, MessageSquare, ArrowLeft, Pencil, Star, Quote, FileText, Image as ImageIcon } from 'lucide-react';
-import speechesData from '../data/speeches.json';
+import { MessageSquare, ArrowLeft, Pencil, Star, Quote, FileText, Image as ImageIcon } from 'lucide-react';
 import reviewsSpeechesData from '../data/reviewsSpeeches.json';
 import featuredItems from '../data/featuredItems.json';
-import { SpeechItem, ReviewItem } from '../types';
+import { ReviewItem } from '../types';
 import { ReviewModal } from './ReviewModal';
 import FormattedText from './FormattedText';
 
@@ -12,35 +11,8 @@ interface SpeechesHomeProps {
 }
 
 export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
-  const speeches: SpeechItem[] = speechesData;
   const reviews: ReviewItem[] = reviewsSpeechesData;
   const [selectedReview, setSelectedReview] = useState<ReviewItem | null>(null);
-
-  // Load items according to featuredItems.speechesExamples in order: [right, center, left]
-  const previewSpeeches = useMemo(() => {
-    const { right, center, left } = featuredItems.speechesExamples || {};
-    const requestedIds = [right, center, left].filter(Boolean);
-    const map = new Map(speeches.map((s) => [s.id, s]));
-    const list: SpeechItem[] = [];
-
-    requestedIds.forEach((id) => {
-      const item = map.get(id);
-      if (item && !list.some((existing) => existing.id === item.id)) {
-        list.push(item);
-      }
-    });
-
-    if (list.length < 3) {
-      for (const s of speeches) {
-        if (!list.some((existing) => existing.id === s.id)) {
-          list.push(s);
-          if (list.length === 3) break;
-        }
-      }
-    }
-
-    return list;
-  }, [speeches]);
 
   // Load reviews according to featuredItems.speechesReviews in order: [right, center, left]
   const previewReviews = useMemo(() => {
@@ -98,20 +70,12 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
               {/* Navigation Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <button
-                  onClick={() => onNavigate('speeches-full')}
+                  onClick={() => onNavigate('speeches-reviews')}
                   className="bg-[#ea0011] hover:bg-[#c9000e] text-white px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-xl transition-all duration-200 flex items-center gap-2 cursor-pointer"
                 >
-                  <BookOpen className="w-5 h-5 text-white" />
-                  <span>לכל דוגמאות הכתיבה</span>
+                  <MessageSquare className="w-5 h-5 text-white" />
+                  <span>המלצות על תוכן ונאומים</span>
                   <ArrowLeft className="w-4 h-4" />
-                </button>
-
-                <button
-                  onClick={() => onNavigate('speeches-reviews')}
-                  className="bg-white hover:bg-[#fff5f5] text-[#ea0011] border-2 border-[#ea0011]/25 hover:border-[#ea0011] px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-sm"
-                >
-                  <MessageSquare className="w-5 h-5 text-[#ea0011]" />
-                  <span>המלצות וביקורות על תוכן ונאומים</span>
                 </button>
               </div>
             </div>
@@ -141,118 +105,6 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
       </section>
 
 
-      {/* 2. Speeches Taste (טעימה מדוגמאות הנאומים - פריטים מותאמים אישית) */}
-      <section className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ea0011]/10 text-[#ea0011] text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-[#ea0011]" />
-              <span>טעימה מהטקסטים</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
-              טעימה מדוגמאות הנאומים שנכתבו
-            </h2>
-            <p className="text-sm sm:text-base text-[#425d7e]">
-              דוגמאות מתוך קטגוריות שונות שנכתבו בהתאמה אישית מלאה
-            </p>
-          </div>
-
-          <button
-            onClick={() => onNavigate('speeches-full')}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#ea0011] hover:text-[#c9000e] transition-colors cursor-pointer bg-white px-4 py-2 rounded-xl border border-[#ea0011]/25 shadow-xs self-start sm:self-auto"
-          >
-            <span>לדוגמאות לנאומים</span>
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Preview Cards (centered flex/grid) */}
-        <div className="flex flex-wrap justify-center gap-6">
-          {previewSpeeches.map((speech) => (
-            <div
-              key={speech.id}
-              onClick={() => onNavigate('speeches-full')}
-              className="group bg-white rounded-2xl p-6 border border-[#ea0011]/15 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[400px]"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#ea0011]/10 text-[#ea0011]">
-                    {speech.category}
-                  </span>
-                  {speech.subject && (
-                    <span className="text-[11px] font-semibold text-[#577291] truncate max-w-[150px]">
-                      {speech.subject}
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="text-base font-bold text-[#112b4e] group-hover:text-[#ea0011] transition-colors leading-snug">
-                  {speech.title}
-                </h3>
-
-                {/* Excerpt in David Font */}
-                <p className="text-xs sm:text-sm text-[#2d4869] leading-relaxed font-david line-clamp-4 bg-[#fff9f9] p-3 rounded-lg border border-[#ea0011]/10">
-                  {speech.content.slice(0, 180)}...
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#ea0011]">
-                <span>לקריאת הנאום המלא</span>
-                <ArrowLeft className="w-3.5 h-3.5 transform group-hover:-translate-x-1 transition-transform" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-
-      {/* 3. Core Advantages of Moshe as Speechwriter */}
-      <section className="bg-white py-12 border-y border-[#ea0011]/10">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
-              איך נבנה הנאום המנצח שלכם?
-            </h2>
-            <p className="text-sm sm:text-base text-[#425d7e]">
-              תהליך כתיבה אישי, מובנה וקשוב שמבטיח שתרגישו בטוחים על הבמה
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#fffafa] border border-[#ea0011]/15 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#ea0011] text-white flex items-center justify-center shadow-md">
-                <Pencil className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-lg font-bold text-[#112b4e]">שיחת תחקיר והקשבה מעמיקה</h3>
-              <p className="text-xs sm:text-sm text-[#425d7e] leading-relaxed">
-                מבינים את הרקע, את הקהל, את הסיפורים הקטנים ואת המסר שחשוב לכם להעביר ברגע המיוחד.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#fffafa] border border-[#ea0011]/15 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#18457c] text-white flex items-center justify-center shadow-md">
-                <BookOpen className="w-6 h-6 text-[#ffdad5]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#112b4e]">ניסוח מדויק ומותאם אישית</h3>
-              <p className="text-xs sm:text-sm text-[#425d7e] leading-relaxed">
-                כתיבה קולחת בגובה העיניים, שילוב עדין של הומור ורגש, ומבנה רטורי שמחזיק את הקהל מרותק.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#fffafa] border border-[#ea0011]/15 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#ea0011] text-white flex items-center justify-center shadow-md">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-lg font-bold text-[#112b4e]">הדרכה לעמידה מול קהל</h3>
-              <p className="text-xs sm:text-sm text-[#425d7e] leading-relaxed">
-                הנחיות קריאה מעשיות, סימוני הדגשה ואינטונציה, והכנה מנטלית כדי שתעלו לבמה בביטחון מלא.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
       {/* 4. Taste of Speeches Reviews */}
       <section className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -270,7 +122,7 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('speeches-reviews')}
             className="inline-flex items-center gap-2 text-sm font-bold text-[#ea0011] hover:text-[#c9000e] transition-colors cursor-pointer bg-white px-4 py-2 rounded-xl border border-[#ea0011]/25 shadow-xs self-start sm:self-auto"
           >
-            <span>לכל ההמלצות והביקורות</span>
+            <span>לכל ההמלצות</span>
             <ArrowLeft className="w-4 h-4" />
           </button>
         </div>
@@ -395,7 +247,7 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
           <div className="space-y-3 max-w-xl z-10">
             <h3 className="text-2xl sm:text-3xl font-extrabold">יש לכם אירוע בפתח וצריכים נאום מרגש?</h3>
             <p className="text-sm sm:text-base text-[#ffdad5] leading-relaxed">
-              צרו קשר עם משה שטרן לשיחת התייעצות קצרה שבה נתחיל להפוך את המחשבות שלכם למילים.
+              צרו קשר עם משה שטרן כדי להפוך את הרעיון למילים.
             </p>
           </div>
 
@@ -405,12 +257,6 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
               className="bg-[#112b4e] hover:bg-[#0c1f36] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg transition-all cursor-pointer"
             >
               שיחת התייעצות ופרטי קשר
-            </button>
-            <button
-              onClick={() => onNavigate('hosting-home')}
-              className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer"
-            >
-              מעבר להנחיית טקסים
             </button>
           </div>
         </div>

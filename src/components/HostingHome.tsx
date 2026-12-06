@@ -139,7 +139,7 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
                   className="bg-white hover:bg-[#f1f5fa] text-[#18457c] border-2 border-[#18457c]/25 hover:border-[#18457c] px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   <MessageSquare className="w-5 h-5 text-[#ea0011]" />
-                  <span>המלצות וביקורות להנחיות</span>
+                  <span>המלצות להנחיות</span>
                 </button>
               </div>
             </div>
@@ -316,7 +316,7 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('hosting-reviews')}
             className="inline-flex items-center gap-2 text-sm font-bold text-[#18457c] hover:text-[#ea0011] transition-colors cursor-pointer bg-white px-4 py-2 rounded-xl border border-[#18457c]/20 shadow-xs self-start sm:self-auto"
           >
-            <span>לכל ההמלצות והביקורות</span>
+            <span>לכל ההמלצות</span>
             <ArrowLeft className="w-4 h-4" />
           </button>
         </div>
@@ -451,12 +451,6 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
               className="bg-[#ea0011] hover:bg-[#c9000e] text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg transition-all cursor-pointer"
             >
               פרטי קשר ושיחה מהירה
-            </button>
-            <button
-              onClick={() => onNavigate('speeches-home')}
-              className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer"
-            >
-              מעבר לכתיבת נאומים
             </button>
           </div>
         </div>

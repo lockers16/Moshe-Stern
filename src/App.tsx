@@ -4,7 +4,6 @@ import { Hero } from './components/Hero';
 import { HostingHome } from './components/HostingHome';
 import { SpeechesHome } from './components/SpeechesHome';
 import { PhotoGallery } from './components/PhotoGallery';
-import { SpeechesSection } from './components/SpeechesSection';
 import { ReviewsPage } from './components/ReviewsPage';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
@@ -100,17 +99,12 @@ export function App({ initialTab }: AppProps) {
           <ReviewsPage type="hosting" />
         )}
 
-        {/* 6. Speeches Section: Home (with 3 speeches taste items) */}
+        {/* 6. Speeches Section: Home */}
         {activeTab === 'speeches-home' && (
           <SpeechesHome onNavigate={(tab) => handleNavigate(tab)} />
         )}
 
-        {/* 7. Speeches Section: Full Speeches List */}
-        {(activeTab === 'speeches-full' || activeTab === 'speeches') && (
-          <SpeechesSection />
-        )}
-
-        {/* 8. Speeches Section: Reviews & Testimonials */}
+        {/* 7. Speeches Section: Reviews */}
         {activeTab === 'speeches-reviews' && (
           <ReviewsPage type="speeches" />
         )}
