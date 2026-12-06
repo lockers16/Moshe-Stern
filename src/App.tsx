@@ -81,7 +81,10 @@ export function App({ initialTab }: AppProps) {
 
         {/* 2. About Section */}
         {activeTab === 'about' && (
-          <AboutSection onNavigateToContact={() => handleNavigate('contact')} />
+          <AboutSection
+            onNavigate={handleNavigate}
+            onNavigateToContact={() => handleNavigate('contact')}
+          />
         )}
 
         {/* 3. Hosting Section: Home (with 3 gallery taste items) */}

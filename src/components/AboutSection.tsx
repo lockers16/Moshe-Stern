@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { UserCheck, Award, Mic2, Feather, Sparkles } from 'lucide-react';
+import { Award, Mic2, Pencil, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import aboutSlidesData from '../data/aboutSlides.json';
 
 interface AboutSectionProps {
+  onNavigate?: (tabId: string) => void;
   onNavigateToContact?: () => void;
 }
 
@@ -19,7 +20,7 @@ interface AboutConfig {
   slides?: AboutSlide[];
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = () => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onNavigateToContact }) => {
   // Carousel logic for Section 2 (Slideshow)
   const rawAboutData = aboutSlidesData as AboutConfig | AboutSlide[];
   const aboutSlides: AboutSlide[] = Array.isArray(rawAboutData)
@@ -70,7 +71,7 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#18457c]/20 bg-[#18457c] aspect-[4/3] group">
                   <img
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBokIZguB-_vuWf9-_8H3UTE18OgX3y7we-KnePnj_xCPrSQw6lmEWnRk3sqz6yU28LtKpwSHrK2u_169MzvniX0bIQKQ_96gytSikCqvl4Y25x8W8tggkKmw2wRKCtkHSu4K6GjSj9gi585nE8np1InyPIYRyfzK4Stme3p27yOxhVtIAkor2NyY1LWm6pgrFU9FN2ts7EFFXKgTWDU1KWZufLgmFUF_ORGB3xQ0QsGkCe6qh9B1sTFg"
+                    src="/public/hosting/ramot/ramot-1.png"
                     alt="משה שטרן - כותב נאומים ומנחה טקסים"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
@@ -92,10 +93,6 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
 
             {/* משמאל: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18457c]/10 border border-[#18457c]/20 text-[#18457c] text-xs md:text-sm font-bold shadow-xs">
-                <UserCheck className="w-4 h-4 text-[#ea0011]" />
-                <span>הסיפור מאחורי המילים</span>
-              </div>
 
               <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
                 המוזמנים הניחו את כוסות המשקה והתיישבו בכיסאותיהם. הם מצפים בכיליון עיניים לתחילת האירוע. אלה הרגעים של הקשב ותשומת הלב המרבית.
@@ -120,10 +117,6 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
             
             {/* מימין: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18457c]/10 border border-[#18457c]/20 text-[#18457c] text-xs md:text-sm font-bold shadow-xs">
-                <Mic2 className="w-4 h-4 text-[#ea0011]" />
-                <span>על הבמה ובאירועים</span>
-              </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#112b4e] tracking-tight leading-[1.2]">
                 נוכחות מקצועית, שקט נפשי למארגנים וקשר בלתי אמצעי עם הקהל
@@ -234,10 +227,6 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
 
             {/* משמאל: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ea0011]/10 border border-[#ea0011]/20 text-[#ea0011] text-xs md:text-sm font-bold shadow-xs">
-                <Feather className="w-4 h-4 text-[#ea0011]" />
-                <span>אומנות הכתיבה והתוכן</span>
-              </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#112b4e] tracking-tight leading-[1.2]">
                 כך או כך, הגעתם למקום הנכון. נעים מאוד, שמי משה שטרן ואני עומד מאחורי "כָּתוּב – נאומים, תוכן והנחיה".
@@ -246,10 +235,6 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
               <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
                 בין אם אתם מתעניינים בהנחיה מקצועית ומיומנת ובין אם אתם מחפשים כתיבת נאום או ברכה, כנראה מצאתם. אני עוסק בשני אלה כבר למעלה מעשור: <span className="font-bold text-[#112b4e]">בכתיבת תוכן, ברכות ונאומים</span> לשורה של אישית בכירים בישראל, מיושבי ראש כנסת ועד לנשיא המדינה; <span className="font-bold text-[#112b4e]">ובהנחיית אירועים וטקסים</span> מגוונים מאוד, בהם במעמד צמרת המדינה, מכניסה והשקות עד מעמדי זיכרון והנצחה.              
                 </p>
-
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
-                לאורך השנים זכיתי לכתוב מאות נאומים עבור נשיא המדינה, שרים, יושבי ראש הכנסת ובכירים נוספים, לצד נאומים מרגשים לחופות, בר מצוות ואירועים אישיים. בכל פרויקט אני מתאים את סגנון הכתיבה לאישיות הדובר, כך שהנאום יישמע טבעי, רהוט, אותנטי ובלתי נשכח.
-              </p>
             </div>
 
           </div>
@@ -266,22 +251,37 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
             
             {/* מימין: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18457c]/10 border border-[#18457c]/20 text-[#18457c] text-xs md:text-sm font-bold shadow-xs">
-                <Sparkles className="w-4 h-4 text-[#ea0011]" />
-                <span>ערכים ומחויבות מקצועית</span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#112b4e] tracking-tight leading-[1.2]">
-                דיוק, הקשבה סבלנית ומחויבות מוחלטת להצלחת האירוע
-              </h2>
 
               <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
-                העבודה המשותפת מתחילה בשיחת היכרות מעמיקה, שבה אני מקשיב לצרכים, לדגשים ולגוון שחשוב לכם להעביר.
+                אתם מוזמנים להתרשם מהגלריה ומההמלצות באתר. אל תהססו ליצור קשר, להתייעץ ולקבל הצעת מחיר הוגנת וישרות מעולה ויעיל המותאם למעמד שלכם.
               </p>
 
-              <p className="text-base text-[#2d4869] leading-relaxed">
-                עמידה קפדנית בלוחות זמנים, שירות בגובה העיניים, סבלנות לכל תיקון או שינוי ודיוק בכל פרט קטן – הם עקרונות הברזל שמלווים אותי בכל פרויקט, כדי שתוכלו להגיע לרגע הגדול בביטחון וברוגע מלא.
-              </p>
+              {/* כפתורי ניווט בסיום דף האודות */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  onClick={() => onNavigate?.('hosting-home')}
+                  className="bg-[#18457c] hover:bg-[#123662] text-white px-5 py-3 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 cursor-pointer"
+                >
+                  <Mic2 className="w-4 h-4 text-[#ffdad5]" />
+                  <span>הנחיית טקסים ואירועים</span>
+                </button>
+
+                <button
+                  onClick={() => onNavigate?.('speeches-home')}
+                  className="bg-[#ea0011] hover:bg-[#c9000e] text-white px-5 py-3 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 cursor-pointer"
+                >
+                  <Pencil className="w-4 h-4 text-white" />
+                  <span>כתיבת תוכן ונאומים</span>
+                </button>
+
+                <button
+                  onClick={() => (onNavigate ? onNavigate('contact') : onNavigateToContact?.())}
+                  className="bg-[#1e5ea8] hover:bg-[#194f8e] text-white px-5 py-3 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 cursor-pointer"
+                >
+                  <Mail className="w-4 h-4 text-white" />
+                  <span>יצירת קשר</span>
+                </button>
+              </div>
             </div>
 
             {/* משמאל: תמונה */}
