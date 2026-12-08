@@ -1,6 +1,22 @@
 [
 
   {
+    "id": "ramot",
+    "title": "טקס הסרת הלוט מלוח ההנצחה לזכר נרצחי הפיגוע בשכונת רמות",
+    "location": "מסוף הארזים, שכונת רמות, ירושלים",
+    "date": "ספטמבר 2026",
+    "description": "צילום: ארנון בוסאני",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "hosting/ramot/ramot-1.jpg",
+      "hosting/ramot/ramot-2.jpg",
+      "hosting/ramot/ramot-3.jpg",
+      "hosting/ramot/ramot-4.jpg",
+      "hosting/ramot/ramot-5.jpg",
+      "hosting/ramot/ramot-6.jpg",
+    ]
+  }
+  ,{
     "id": "yaakovNeeman",
     "title": "טקס חנוכת רחוב על שם פרופ' יעקב נאמן",
     "location": "שכונת מורדות ארנונה, ירושלים",
