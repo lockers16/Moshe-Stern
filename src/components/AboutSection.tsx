@@ -71,8 +71,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onNaviga
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#18457c]/20 bg-[#18457c] aspect-[4/3] group">
                   <img
-                    src="/public/hosting/ramot/ramot-1.png"
-                    alt="משה שטרן - כותב נאומים ומנחה טקסים"
+                    src="/public/hosting/ramot/ramot-1.jpg"
+                    alt="משה שטרן - כותב נאומים ומנחה טקסים, בהנחיית טקס הסרת הלוט מלוח הנצחה לנרצחי הפיגוע ברמות, ספטמבר 2026"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#112b4e]/70 via-transparent to-transparent pointer-events-none" />
