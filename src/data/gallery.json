@@ -1,6 +1,24 @@
 [
 
   {
+    "id": "ben-yosef",
+    "title": "טקס חנוכת רחבה על שם צבי בן יוסף, בשכונת רחביה בירושלים",
+    "location": "שכונת רחביה, ירושלים",
+    "date": "יוני 2026",
+    "decription": "צילום: ארנון בוסאני",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "hosting/ben-yosef/ben-yosef-1.jpg",
+      "hosting/ben-yosef/ben-yosef-2.jpg",
+      "hosting/ben-yosef/ben-yosef-3.jpg",
+      "hosting/ben-yosef/ben-yosef-4.jpg",
+      "hosting/ben-yosef/ben-yosef-5.jpg",
+      "hosting/ben-yosef/ben-yosef-6.jpg",
+      "hosting/ben-yosef/ben-yosef-7.jpg"
+    ]  
+    
+  },
+  {
     "id": "ramot",
     "title": "טקס הסרת הלוט מלוח ההנצחה לזכר נרצחי הפיגוע בשכונת רמות",
     "location": "מסוף הארזים, שכונת רמות, ירושלים",
