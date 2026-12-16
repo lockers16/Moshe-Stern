@@ -94,11 +94,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onNaviga
             {/* משמאל: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2">
 
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#2d4869] leading-relaxed">
                 המוזמנים הניחו את כוסות המשקה והתיישבו בכיסאותיהם. הם מצפים בכיליון עיניים לתחילת האירוע. אלה הרגעים של הקשב ותשומת הלב המרבית.
               </p>
 
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#2d4869] leading-relaxed">
                 המנחה שיעלה מיד ויתייצב מאחורי הפודיום והמיקרופון הוא הפנים של האירוע, הוא הרושם הראשון שלו, והרבה יותר. כמפיקת הטקס או מארגן האירוע אתם רוצים שהוא ייראה ויישמע מצוין: רהוט, נעים, ברור ומדויק. <span className="font-bold text-[#112b4e]">לשם כך הגעתם לכאן.</span>
               </p>
             </div>
@@ -118,11 +118,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onNaviga
             {/* מימין: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#112b4e] tracking-tight leading-[1.2]">
-                נוכחות מקצועית, שקט נפשי למארגנים וקשר בלתי אמצעי עם הקהל
-              </h2>
-
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#2d4869] leading-relaxed">
                 אם הפקדתם את כתיבת הנאום עבור הדובר המרכזי בידי כותב, תרצו שיעשה זאת מי שיש לו בכך ניסיון עשיר, יכולת ניסוח מעולה והבנה קולעת של המעמד ושל אופן העברת המסרים במעמדים כאלה. <span className="font-bold text-[#112b4e]">לשם כך אולי נחתתם כאן.</span>           
               </p>
 
@@ -228,11 +224,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onNaviga
             {/* משמאל: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2">
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#112b4e] tracking-tight leading-[1.2]">
-                כך או כך, הגעתם למקום הנכון. נעים מאוד, שמי משה שטרן ואני עומד מאחורי "כָּתוּב – נאומים, תוכן והנחיה".
+              <h2 className="text-3xl sm:text-4xl font-normal text-[#112b4e] tracking-tight leading-[1.2]">
+                כך או כך, הגעתם למקום הנכון. נעים מאוד, שמי משה שטרן ואני עומד מאחורי{' '}
+                <span className="font-extrabold">"כָּתוּב – נאומים, תוכן והנחיה"</span>.
               </h2>
 
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#2d4869] leading-relaxed">
                 בין אם אתם מתעניינים בהנחיה מקצועית ומיומנת ובין אם אתם מחפשים כתיבת נאום או ברכה, כנראה מצאתם. אני עוסק בשני אלה כבר למעלה מעשור: <span className="font-bold text-[#112b4e]">בכתיבת תוכן, ברכות ונאומים</span> לשורה של אישית בכירים בישראל, מיושבי ראש כנסת ועד לנשיא המדינה; <span className="font-bold text-[#112b4e]">ובהנחיית אירועים וטקסים</span> מגוונים מאוד, בהם במעמד צמרת המדינה, מכניסה והשקות עד מעמדי זיכרון והנצחה.              
                 </p>
             </div>
@@ -252,7 +249,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onNaviga
             {/* מימין: תוכן טקסט */}
             <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
 
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#2d4869] leading-relaxed">
                 אתם מוזמנים להתרשם מהגלריה ומההמלצות באתר. אל תהססו ליצור קשר, להתייעץ ולקבל הצעת מחיר הוגנת וישרות מעולה ויעיל המותאם למעמד שלכם.
               </p>
 

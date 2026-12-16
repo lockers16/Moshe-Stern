@@ -68,19 +68,24 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#112b4e] leading-[1.15] tracking-tight">
-              מילים שנוגעות.<br />
+              המילים הנכונות,<br />
               <span className="text-[#ea0011] relative inline-block">
-                רגעים שנשארים.
+                ההנחיה הייצוגית
                 <svg className="absolute -bottom-2 right-0 w-full h-2.5 text-[#ea0011]/30" viewBox="0 0 100 10" preserveAspectRatio="none">
                   <path d="M0,8 Q50,0 100,8" stroke="currentColor" strokeWidth="3" fill="none" />
                 </svg>
               </span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-lg md:text-xl text-[#2d4869] leading-relaxed max-w-2xl font-normal">
-              שלום, שמי משה שטרן. אני כותב נאומים ומנחה טקסים עם ניסיון עשיר בליווי חופות, בר ובת מצווה, כנסים, אירועים עסקיים וטקסים ממלכתיים. המטרה שלי היא לזקק את הסיפור שלכם לטקסט מנוסח לעילא ומוגש בדיוק, ברגש ובחן.
-            </p>
+            {/* Subtitle (2 paragraphs: bold lead + smaller regular body) */}
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-lg md:text-xl text-[#2d4869] leading-relaxed font-bold">
+                אירוע חשוב בדרך ואתם מחפשים מי ינחה אותו באופן נעים, קולח, מכבד או מחויך? עליכם לשאת דברים וזקוקים לניסוח של תוכן עשיר אך גם ”זורם”?
+              </p>
+              <p className="text-base md:text-lg text-[#2d4869] leading-relaxed font-normal">
+                נעים מאוד, שמי משה ואני מנחה מנוסה של אירועים, טקסים או מופעים, וגם כותב נאומים ותוכן. אם אתם עומדים לציין או לחגוג, אהיה עבורכם כדי שהמעמד יהיה המדויק ביותר עבורכם; ואם אתם מחפשים את המלים והמשפטים המתאימים לברכה או לנאום, אתאים לכם אותם כדי שתותירו את הרושם המתאים ותעבירו לקהל את המסרים הקולעים.
+              </p>
+            </div>
 
             {/* The core navigation buttons leading to the main sections */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3 max-w-xl">

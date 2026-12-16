@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MessageCircle, Send, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import siteConfig from '../data/siteConfig.json';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
@@ -149,7 +150,7 @@ export const ContactSection: React.FC = () => {
                   className="w-full flex items-center gap-3 p-4 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 transition-colors border border-[#25D366]/30 text-right cursor-pointer"
                 >
                   <div className="w-11 h-11 rounded-lg bg-[#25D366] flex items-center justify-center text-white shrink-0 shadow-md">
-                    <MessageCircle className="w-5 h-5" />
+                    <WhatsAppIcon className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-xs text-green-300 font-bold">WhatsApp</div>

@@ -1,7 +1,8 @@
 import React from 'react';
-import { Sparkles, Phone, Mail, MessageCircle, Heart, ArrowUp } from 'lucide-react';
+import { Phone, Mail, Heart, ArrowUp } from 'lucide-react';
 import siteConfig from '../data/siteConfig.json';
 import { Logo } from './Logo';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FooterProps {
   onNavigate: (tabId: string) => void;
@@ -37,10 +38,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#d6e3f8] leading-relaxed max-w-md">
-              הופכים רגעים מיוחדים לזיכרונות שנשארים לכל החיים. כתיבת נאומים אישיים, הנחיית טקסי חופה, בר ובת מצווה, כנסים ואירועים ציבוריים.
-            </p>
-
             <div className="flex items-center gap-3 pt-1">
               <button
                 onClick={() => onNavigate('contact')}
@@ -55,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="bg-[#25D366] hover:bg-[#1EBE5D] text-white p-2 rounded-lg text-xs transition-colors flex items-center justify-center cursor-pointer"
                 title="וואטסאפ"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
             </div>
           </div>

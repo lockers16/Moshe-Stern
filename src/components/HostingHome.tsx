@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Sparkles, Images, MessageSquare, ArrowLeft, Calendar, MapPin, ShieldCheck, HeartHandshake, Mic2, Star, Quote, FileText, Image as ImageIcon, X, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Sparkles, Images, MessageSquare, ArrowLeft, Calendar, MapPin, Mic2, Star, Quote, FileText, Image as ImageIcon, X, ChevronRight, ChevronLeft } from 'lucide-react';
 import galleryData from '../data/gallery.json';
 import reviewsHostingData from '../data/reviewsHosting.json';
 import featuredItems from '../data/featuredItems.json';
@@ -248,53 +248,6 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
               </div>
             );
           })}
-        </div>
-      </section>
-
-
-      {/* 3. Core Advantages of Moshe as Host */}
-      <section className="bg-white py-12 border-y border-[#18457c]/10">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
-              למה לבחור במשה שטרן להנחיית האירוע שלכם?
-            </h2>
-            <p className="text-sm sm:text-base text-[#425d7e]">
-              מקצועיות, רגישות וניסיון שמבטיחים אירוע שזורם ללא תקלות
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#f5f8fc] border border-[#18457c]/15 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#18457c] text-white flex items-center justify-center shadow-md">
-                <Mic2 className="w-6 h-6 text-[#ffdad5]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#112b4e]">נוכחות בימתית ועברית רהוטה</h3>
-              <p className="text-xs sm:text-sm text-[#425d7e] leading-relaxed">
-                הגשה מכובדת, קול נעים וממלכתי, והקפדה על עברית תקנית ועשירה המתאימה בדיוק לאופי המעמד.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#f5f8fc] border border-[#18457c]/15 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#ea0011] text-white flex items-center justify-center shadow-md">
-                <ShieldCheck className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-lg font-bold text-[#112b4e]">שליטה בלוח הזמנים וגמישות</h3>
-              <p className="text-xs sm:text-sm text-[#425d7e] leading-relaxed">
-                ניהול רגוע של לוח הזמנים, תיאום מלא עם ההפקה וצוותי הבמה, ומענה מהיר וחלק לכל בלת״ם בשטח.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#f5f8fc] border border-[#18457c]/15 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#18457c] text-white flex items-center justify-center shadow-md">
-                <HeartHandshake className="w-6 h-6 text-[#ea0011]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#112b4e]">התאמה אישית וחיבור לקהל</h3>
-              <p className="text-xs sm:text-sm text-[#425d7e] leading-relaxed">
-                הקשבה מלאה לחזון שלכם, שילוב רגש והומור במינון המדויק, ויצירת חיבור חם עם הקהל באולם.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 

@@ -8,7 +8,7 @@ import { ReviewsPage } from './components/ReviewsPage';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from './components/WhatsAppIcon';
 import siteConfig from './data/siteConfig.json';
 import { tabToUrlMap, getInitialTabFromLocation } from './navigation';
 
@@ -133,7 +133,7 @@ export function App({ initialTab }: AppProps) {
           className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-200 cursor-pointer"
           title="וואטסאפ מהיר עם משה"
         >
-          <MessageCircle className="w-6 h-6" />
+          <WhatsAppIcon className="w-6 h-6" />
         </a>
       </div>
 

@@ -115,12 +115,24 @@
     "title": "טקס בבית הנשיא במסגרת אירוח ראשי רשויות מכל רחבי הארץ בירושלים",
     "location": "בית הנשיא, ירושלים",
     "date": "פברואר 2022",
-    "description": "טקס בבית הנשיא במסגרת יומיים בהם אירחה עיריית ירושלים בשיתוף מרכז השלטון המקומי מעל 100 ראשי רשויות לסיורים בעיר והעשרה.",
+    "description": "טקס שהתקיים בבית הנשיא בהשתתפות עשרות ראשי רשויות. צילום: דור פזואלו.",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
       "/hosting/president/president-1.jpg",
       "/hosting/president/president-2.jpg",
       "/hosting/president/president-3.jpg"
+    ]
+  },
+  {
+    "id": "rivlin",
+    "title": "טקס חנוכת כיכר \"העילוי מטולוצ'ין\" - הרב יצחק צבי ריבלין בשכנות רמות",
+    "location": "שכונת רמות, ירושלים",
+    "date": "מרץ 2022",
+    "description": "צילום: ארנון בוסאני",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/president/president-1.jpg",
+      "/hosting/president/president-2.jpg"
     ]
   }
 ]
