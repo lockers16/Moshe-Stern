@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { MessageSquare } from 'lucide-react';
 import reviewsHostingData from '../data/reviewsHosting.json';
 import reviewsSpeechesData from '../data/reviewsSpeeches.json';
 import { ReviewItem } from '../types';
@@ -27,13 +26,6 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ type = 'all' }) => {
       ? 'המלצות – כתיבת נאומים'
       : 'המלצות';
 
-  const pageSubtitle =
-    type === 'hosting'
-      ? 'המלצות של לקוחות, עיריות ומארגני אירועים שהונחו על ידי משה שטרן'
-      : type === 'speeches'
-      ? 'המלצות של נואמים, בעלי שמחה וארגונים שנכתבו עבורם נאומים וטקסטים אישיים'
-      : 'המלצות של לקוחות ושותפים שעבדו עם משה שטרן';
-
   return (
     <section className="py-12 md:py-16 bg-[#f5f8fc] relative overflow-hidden" id="reviews-page">
       {/* Decorative diagonal stripes */}
@@ -44,15 +36,11 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ type = 'all' }) => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18457c]/10 text-[#18457c] text-xs font-bold shadow-sm">
-            <MessageSquare className="w-3.5 h-3.5 text-[#ea0011]" />
-            <span>מילים מהלב של לקוחות ושותפים</span>
-          </div>
           <h1 className="text-3xl md:text-5xl font-extrabold text-[#112b4e] tracking-tight">
             {pageTitle}
           </h1>
           <p className="text-base md:text-lg text-[#2d4869] leading-relaxed">
-            {pageSubtitle}. לחצו על כל המלצה לפתיחת התוכן המלא.
+            לחצו על כל המלצה לפתיחת התוכן המלא.
           </p>
         </div>
 

@@ -102,7 +102,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
             גלריית אירועים
           </h1>
           <p className="text-base md:text-lg text-[#2d4869] leading-relaxed">
-            מבט אל הרגעים המרגשים, המילים המדויקות והאווירה המיוחדת מטקסים ואירועים שהנחה משה שטרן. לחצו על כל אירוע כדי לפתוח את אלבום התמונות המלא.
+            לחצו על כל אירוע לפתיחת אלבום התמונות המלא.
           </p>
         </div>
 

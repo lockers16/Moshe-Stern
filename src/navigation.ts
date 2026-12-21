@@ -1,6 +1,5 @@
 export const tabToUrlMap: Record<string, string> = {
   'home': '/',
-  'about': '/about',
   'hosting-home': '/hosting',
   'hosting-gallery': '/hosting-gallery',
   'gallery': '/hosting-gallery',
@@ -15,8 +14,6 @@ export const urlToTabMap: Record<string, string> = {
   '/': 'home',
   '/index': 'home',
   '/index.html': 'home',
-  '/about': 'about',
-  '/about.html': 'about',
   '/hosting': 'hosting-home',
   '/hosting.html': 'hosting-home',
   '/hosting-gallery': 'hosting-gallery',
@@ -67,7 +64,7 @@ export function getInitialTabFromLocation(): string {
 
   // 3. Fallback: check dataset.page if path is root '/' or unknown
   const rootEl = document.getElementById('root');
-  if (rootEl?.dataset?.page) {
+  if (rootEl?.dataset?.page && rootEl.dataset.page !== 'about') {
     return rootEl.dataset.page;
   }
 

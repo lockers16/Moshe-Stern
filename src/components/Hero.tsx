@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Images, BookOpen, MessageSquare, Mail } from 'lucide-react';
+import { Images, BookOpen, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import heroSlidesData from '../data/heroSlides.json';
 
@@ -83,7 +83,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 אירוע חשוב בדרך ואתם מחפשים מי ינחה אותו באופן נעים, קולח, מכבד או מחויך? עליכם לשאת דברים וזקוקים לניסוח של תוכן עשיר אך גם ”זורם”?
               </p>
               <p className="text-base md:text-lg text-[#2d4869] leading-relaxed font-normal">
-                נעים מאוד, שמי משה ואני מנחה מנוסה של אירועים, טקסים או מופעים, וגם כותב נאומים ותוכן. אם אתם עומדים לציין או לחגוג, אהיה עבורכם כדי שהמעמד יהיה המדויק ביותר עבורכם; ואם אתם מחפשים את המלים והמשפטים המתאימים לברכה או לנאום, אתאים לכם אותם כדי שתותירו את הרושם המתאים ותעבירו לקהל את המסרים הקולעים.
+                נעים מאוד, שמי משה ואני מנחה מנוסה של אירועים, טקסים או מופעים, וגם כותב נאומים ותוכן. אם אתם עומדים לציין או לחגוג, אעשה את המיטב כדי שהמעמד יהיה המדויק ביותר עבורכם; ואם אתם מחפשים את המלים והמשפטים המתאימים לברכה או לנאום, אתאים לכם אותם כדי שתותירו את הרושם המתאים ותעבירו לקהל את המסרים הקולעים.
               </p>
             </div>
 
@@ -112,19 +112,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 <span>כתיבת תוכן ונאומים</span>
               </button>
 
-              {/* 3. אודות */}
-              <button
-                onClick={() => onNavigate('about')}
-                className="bg-white hover:bg-[#f1f5fa] text-[#112b4e] border-2 border-[#18457c]/20 hover:border-[#18457c] px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer shadow-sm hover:shadow-md"
-              >
-                <MessageSquare className="w-4 h-4 text-[#18457c]" />
-                <span>אודות</span>
-              </button>
-
-              {/* 4. יצירת קשר */}
+              {/* 3. יצירת קשר */}
               <button
                 onClick={() => onNavigate('contact')}
-                className="bg-[#18457c] hover:bg-[#123662] text-white px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
+                className="sm:col-span-2 bg-[#18457c] hover:bg-[#123662] text-white px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
               >
                 <Mail className="w-4 h-4 text-[#ffdad5]" />
                 <span>דברו איתי</span>

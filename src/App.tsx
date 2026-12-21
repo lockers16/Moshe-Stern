@@ -5,7 +5,6 @@ import { HostingHome } from './components/HostingHome';
 import { SpeechesHome } from './components/SpeechesHome';
 import { PhotoGallery } from './components/PhotoGallery';
 import { ReviewsPage } from './components/ReviewsPage';
-import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
@@ -18,7 +17,8 @@ interface AppProps {
 
 export function App({ initialTab }: AppProps) {
   const [activeTab, setActiveTab] = useState<string>(() => {
-    return initialTab || getInitialTabFromLocation();
+    const resolved = initialTab || getInitialTabFromLocation();
+    return resolved === 'about' ? 'home' : resolved;
   });
   const [initialGalleryEventId, setInitialGalleryEventId] = useState<string | null>(null);
 
@@ -77,14 +77,6 @@ export function App({ initialTab }: AppProps) {
           <div className="space-y-0">
             <Hero onNavigate={(tab) => handleNavigate(tab)} />
           </div>
-        )}
-
-        {/* 2. About Section */}
-        {activeTab === 'about' && (
-          <AboutSection
-            onNavigate={handleNavigate}
-            onNavigateToContact={() => handleNavigate('contact')}
-          />
         )}
 
         {/* 3. Hosting Section: Home (with 3 gallery taste items) */}

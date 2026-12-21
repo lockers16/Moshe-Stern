@@ -15,7 +15,6 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: resolve(__dirname, 'index.html'),
-          about: resolve(__dirname, 'about.html'),
           hosting: resolve(__dirname, 'hosting.html'),
           hostingGallery: resolve(__dirname, 'hosting-gallery.html'),
           hostingReviews: resolve(__dirname, 'hosting-reviews.html'),

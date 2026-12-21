@@ -120,10 +120,6 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
                 <span className="text-[#18457c]">לכל סוגי הטקסים והאירועים</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed max-w-2xl">
-                עם ניסיון של מעל עשור בהנחיית טקסים ממלכתיים, אירועי עיריות ומוסדות, חופות מרגשות, כנסי חברות וטקסי זיכרון – משה שטרן מביא עמו נוכחות בימתית מרשימה, עברית רהוטה ועמידה מדויקת בלוחות הזמנים.
-              </p>
-
               {/* Navigation Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <button
@@ -178,9 +174,6 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
               טעימה מגלריית האירועים והטקסים
             </h2>
-            <p className="text-sm sm:text-base text-[#425d7e]">
-            רגעים נבחרים מתוך מגוון האירועים שהונחו על ידי משה שטרן
-            </p>
           </div>
 
           <button

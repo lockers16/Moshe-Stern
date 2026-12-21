@@ -88,6 +88,19 @@
     ]
   },
   {
+    "id": "concert2015",
+    "title": "הנחיית קונצרט חזנות ושירה בהיכל התרבות תל אביב",
+    "location": "היכל התרבות תל אביב",
+    "date": "נובמבר 2015",
+    "description": "",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/concert2015/concert2015-1.jpg",
+      "/hosting/concert2015/concert2015-2.jpg",
+      "/hosting/concert2015/concert2015-3.jpg"
+    ]
+  },
+  {
     "id": "binyaminElon",
     "title": "קריאת \"דרך בנימין אלון\" ב\"בית אורות\" שעל הר הזיתים",
     "location": "בית אורות, הר הזיתים, ירושלים",

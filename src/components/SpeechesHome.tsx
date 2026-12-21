@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { MessageSquare, ArrowLeft, Pencil, Quote } from 'lucide-react';
+import { MessageSquare, ArrowLeft, Pencil } from 'lucide-react';
 import reviewsSpeechesData from '../data/reviewsSpeeches.json';
 import featuredItems from '../data/featuredItems.json';
 import { ReviewItem } from '../types';
@@ -63,10 +63,6 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
                 <span className="text-[#ea0011]">נאומים שנכנסים ישר ללב.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#2d4869] leading-relaxed max-w-2xl">
-                רוצים לברך בחופה, לשאת דרשת בר מצווה מעצימה, להודות לתורמים בערב גאלה או להיפרד מאדם יקר? משה שטרן מקשיב לסיפור שלכם והופך אותו לנאום מבריק, אותנטי ומותאם אישית לקול הייחודי שלכם.
-              </p>
-
               {/* Navigation Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <button
@@ -80,25 +76,8 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Left: Featured Showcase Card */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#ea0011]/20 bg-white p-6 sm:p-8 space-y-4 text-right">
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <span className="text-xs font-bold px-3 py-1 rounded bg-[#ea0011]/10 text-[#ea0011]">
-                    מלאכת הכתיבה
-                  </span>
-                  <Quote className="w-7 h-7 text-[#ea0011]/25" />
-                </div>
-
-                <h3 className="text-lg font-bold text-[#112b4e]">
-                  ״הנאום הטוב ביותר הוא זה שנשמע בדיוק כמוכם – רק הגרסה המנוסחת והמרגשת ביותר שלכם״
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#425d7e] leading-relaxed">
-                  הכתיבה נעשית מתוך שותפות מלאה, בקצב הדיבור הנוח לכם, תוך הדרכה מעשית על אינטונציה, נשימות ועמידה מול קהל.
-                </p>
-              </div>
-            </div>
+            {/* Left: Reserved empty space */}
+            <div className="lg:col-span-5 relative" />
 
           </div>
         </div>

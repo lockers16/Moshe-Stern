@@ -1,7 +1,6 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/about", "destination": "/about.html" },
     { "source": "/hosting", "destination": "/hosting.html" },
     { "source": "/hosting-gallery", "destination": "/hosting-gallery.html" },
     { "source": "/hosting-reviews", "destination": "/hosting-reviews.html" },

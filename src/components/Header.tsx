@@ -229,18 +229,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             )}
           </AnimatePresence>
 
-          {/* אודות (Leftmost inside nav list) */}
-          <button
-            onClick={() => handleNavClick('about')}
-            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              activeTab === 'about'
-                ? 'bg-white/20 text-white font-bold shadow-xs'
-                : 'text-white/90 hover:text-white hover:bg-white/10'
-            }`}
-          >
-            אודות
-          </button>
-
         </nav>
 
         {/* Header Left Actions: Contact Button & Mobile Toggle */}
@@ -270,22 +258,14 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-black/30 backdrop-blur-md border-t border-white/15 px-4 py-4 space-y-2 shadow-2xl text-right animate-in slide-in-from-top-2 duration-200">
           
-          <div className="grid grid-cols-2 gap-2 pb-2 border-b border-white/15">
+          <div className="pb-2 border-b border-white/15">
             <button
               onClick={() => handleNavClick('home')}
-              className={`py-2 px-3 rounded-lg text-xs font-bold text-center ${
+              className={`w-full py-2 px-3 rounded-lg text-xs font-bold text-center ${
                 activeTab === 'home' ? 'bg-white text-[#112b4e]' : 'bg-white/15 text-white'
               }`}
             >
               דף הבית
-            </button>
-            <button
-              onClick={() => handleNavClick('about')}
-              className={`py-2 px-3 rounded-lg text-xs font-bold text-center ${
-                activeTab === 'about' ? 'bg-white text-[#112b4e]' : 'bg-white/15 text-white'
-              }`}
-            >
-              אודות
             </button>
           </div>
 
