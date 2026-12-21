@@ -27,7 +27,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
 
   // Extract all distinct categories from JSON + default preset categories
   const categoriesList = useMemo(() => {
-    const defaultCategories = ['הכל', 'טקסים לעיריית ירושלים', 'הנחיית מופעים', 'טקסי זיכרון'];
+    const defaultCategories = ['הכל', 'טקסים לעיריית ירושלים', 'הנחיית אירועים ומופעים', 'טקסי זיכרון והנצחה'];
     const dynamicSet = new Set<string>();
 
     events.forEach(evt => {

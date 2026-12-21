@@ -92,7 +92,7 @@
     "title": "קריאת \"דרך בנימין אלון\" ב\"בית אורות\" שעל הר הזיתים",
     "location": "בית אורות, הר הזיתים, ירושלים",
     "date": "דצמבר 2021",
-    "description": "",
+    "description": "צילום: ארנון בוסאני",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
       "/hosting/binyaminElon/elon.jpg"
@@ -111,11 +111,23 @@
     ]
   },
   {
+    "id": "concert2018",
+    "title": "הנחיית קונצרט שירה וחזנות בהיכל התרבות מודיעין",
+    "location": "היכל התרבות מודיעין",
+    "date": "",
+    "description": "",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/concert2018/concert2018-1.jpg",
+      "/hosting/concert2018/concert2018-2.jpg"
+    ]
+  },
+  {
     "id": "president",
-    "title": "טקס בבית הנשיא במסגרת אירוח ראשי רשויות מכל רחבי הארץ בירושלים",
+    "title": "כנס ראשי רשויות בבית הנשיא",
     "location": "בית הנשיא, ירושלים",
     "date": "פברואר 2022",
-    "description": "טקס שהתקיים בבית הנשיא בהשתתפות עשרות ראשי רשויות. צילום: דור פזואלו.",
+    "description": "צילום: דור פזואלו",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
       "/hosting/president/president-1.jpg",

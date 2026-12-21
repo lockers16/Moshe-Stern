@@ -1,10 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { MessageSquare, ArrowLeft, Pencil, Star, Quote, FileText, Image as ImageIcon } from 'lucide-react';
+import { MessageSquare, ArrowLeft, Pencil, Quote } from 'lucide-react';
 import reviewsSpeechesData from '../data/reviewsSpeeches.json';
 import featuredItems from '../data/featuredItems.json';
 import { ReviewItem } from '../types';
 import { ReviewModal } from './ReviewModal';
-import FormattedText from './FormattedText';
+import { ReviewCard } from './ReviewCard';
 
 interface SpeechesHomeProps {
   onNavigate: (tabId: string) => void;
@@ -128,115 +128,16 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
         </div>
 
         <div className="flex flex-wrap justify-center gap-6">
-          {previewReviews.map((rev) => {
-            const hasRating = typeof rev.rating === 'number' && rev.rating > 0;
-            const hasSubject = rev.subject && rev.subject.trim() !== '';
-            const hasDate = rev.date && rev.date.trim() !== '';
-            
-            let attachmentUrl = '';
-            let isPdf = false;
-            if (typeof rev.attachment === 'string' && rev.attachment.trim() !== '') {
-              attachmentUrl = rev.attachment.trim();
-              isPdf = attachmentUrl.toLowerCase().endsWith('.pdf');
-            } else if (typeof rev.attachment === 'object' && rev.attachment && rev.attachment.url) {
-              attachmentUrl = rev.attachment.url;
-              isPdf = rev.attachment.type === 'pdf' || attachmentUrl.toLowerCase().endsWith('.pdf');
-            }
-            const hasAttachment = Boolean(attachmentUrl);
-            const isImg = hasAttachment && !isPdf;
-
-            return (
-              <div
-                key={rev.id}
-                onClick={() => setSelectedReview(rev)}
-                className="group bg-white rounded-2xl p-6 sm:p-7 border border-[#ea0011]/15 shadow-md hover:shadow-2xl hover:border-[#ea0011]/40 transition-all duration-300 cursor-pointer flex flex-col justify-between text-right relative overflow-hidden w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[400px]"
-              >
-                {/* Top bar: Stars & Subject */}
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  {hasRating ? (
-                    <div className="flex items-center text-[#ea0011]">
-                      {Array.from({ length: rev.rating! }).map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-[#ea0011] text-[#ea0011]" />
-                      ))}
-                    </div>
-                  ) : (
-                    <div />
-                  )}
-
-                  {hasSubject && (
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-md border bg-[#fff5f5] text-[#ea0011] border-[#ea0011]/20">
-                      {rev.subject}
-                    </span>
-                  )}
-                </div>
-
-                {/* Content: 3-line clamp with Quote icon */}
-                <div className="space-y-2 flex-1">
-                  <Quote className="w-6 h-6 text-[#ea0011]/20 -mb-1" />
-                  <p className="text-sm sm:text-base text-[#112b4e] leading-relaxed font-serif line-clamp-3">
-                    ״<FormattedText text={rev.content} />״
-                  </p>
-                  <span className="text-xs font-bold text-[#ea0011] inline-block pt-1 group-hover:underline">
-                    קראו עוד...
-                  </span>
-                </div>
-
-                {/* Author Info Footer */}
-                {(rev.name?.trim() || rev.role?.trim() || rev.date?.trim() || rev.avatarUrl || hasAttachment) && (
-                  <div className="flex items-center justify-between gap-3.5 pt-4 mt-4 border-t border-gray-100">
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      {rev.avatarUrl ? (
-                        <img
-                          src={rev.avatarUrl}
-                          alt={rev.name || 'ממליץ'}
-                          className="w-11 h-11 rounded-full object-cover border border-[#ea0011]/20 shadow-xs shrink-0"
-                        />
-                      ) : rev.name && rev.name.trim() !== '' ? (
-                        <div className="w-11 h-11 rounded-full bg-[#ea0011]/10 text-[#ea0011] font-bold flex items-center justify-center text-sm shrink-0">
-                          {rev.name.slice(0, 1)}
-                        </div>
-                      ) : null}
-
-                      <div className="min-w-0">
-                        {rev.name && rev.name.trim() !== '' && (
-                          <div className="text-sm font-bold text-[#112b4e] truncate">
-                            {rev.name}
-                          </div>
-                        )}
-                        {(rev.role?.trim() || rev.date?.trim()) && (
-                          <div className={`text-xs text-[#577291] truncate ${!rev.name?.trim() ? 'font-bold text-[#112b4e]' : ''}`}>
-                            {rev.role && rev.role.trim() !== '' && hasDate
-                              ? `${rev.role} • ${rev.date}`
-                              : rev.role || rev.date}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Attachment Icon Indicator */}
-                    {isPdf && (
-                      <div
-                        className="flex items-center gap-1 text-[11px] font-bold text-[#ea0011] bg-[#ea0011]/10 px-2.5 py-1 rounded-lg border border-[#ea0011]/20 shrink-0"
-                        title="מצורף קובץ PDF מלא"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>PDF</span>
-                      </div>
-                    )}
-                    {isImg && (
-                      <div
-                        className="flex items-center gap-1 text-[11px] font-bold text-[#18457c] bg-[#18457c]/10 px-2.5 py-1 rounded-lg border border-[#18457c]/20 shrink-0"
-                        title="מצורפת תמונת המלצה"
-                      >
-                        <ImageIcon className="w-3.5 h-3.5" />
-                        <span>תמונה</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {previewReviews.map((rev) => (
+            <ReviewCard
+              key={rev.id}
+              review={rev}
+              onClick={() => setSelectedReview(rev)}
+              variant="speeches"
+              cardStyle="speeches"
+              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[400px]"
+            />
+          ))}
         </div>
       </section>
 
