@@ -1,6 +1,53 @@
 [
 
   {
+    "id": "president",
+    "title": "כנס ראשי רשויות בבית הנשיא",
+    "location": "בית הנשיא, ירושלים",
+    "date": "פברואר 2022",
+    "description": "צילום: דור פזואלו",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/president/president-1.jpg",
+      "/hosting/president/president-2.jpg",
+      "/hosting/president/president-3.jpg"
+    ]
+  },
+  {
+    "id": "houseOfJustice",
+    "title": "טקס הנחת אבן הפינה להיכל המשפט בירושלים",
+    "location": "רובע הכניסה לעיר וקריית הלאום, ירושלים",
+    "date": "ספטמבר 2023",
+    "description": "טקס הנחת אבן הפינה להיכל המשפט בירושלים, במעמד ראש עיריית ירושלים משה ליאון ונשיאת העליון דאז אסתר חיות",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "hosting/justice/justice-1.jpg"
+    ]
+  }
+  ,{
+    "id": "shamgar",
+    "title": "טקס חנוכת רחוב לזכרו של שופט בית המשפט העליון מאיר שמגר",
+    "location": "בית המשפט העליון, ירושלים",
+    "date": "מאי 2023",
+    "description": "צילום: ארנון בוסאני",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/shamgar/shamgar-1.jpg",
+      "/hosting/shamgar/shamgar-2.jpg"
+    ]
+  },{
+    "id": "yaakovNeeman",
+    "title": "טקס חנוכת רחוב על שם פרופ' יעקב נאמן",
+    "location": "שכונת מורדות ארנונה, ירושלים",
+    "date": "ספטמבר 2026",
+    "description": "",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "hosting/neeman/neeman-1.jpg"
+    ]
+  }
+  ,
+  {
     "id": "ben-yosef",
     "title": "טקס חנוכת רחבה על שם צבי בן יוסף, בשכונת רחביה בירושלים",
     "location": "שכונת רחביה, ירושלים",
@@ -32,28 +79,6 @@
       "hosting/ramot/ramot-4.jpg",
       "hosting/ramot/ramot-5.jpg",
       "hosting/ramot/ramot-6.jpg"
-    ]
-  }
-  ,{
-    "id": "yaakovNeeman",
-    "title": "טקס חנוכת רחוב על שם פרופ' יעקב נאמן",
-    "location": "שכונת מורדות ארנונה, ירושלים",
-    "date": "ספטמבר 2026",
-    "description": "",
-    "categories": "טקסים לעיריית ירושלים",
-    "images": [
-      "hosting/neeman/neeman-1.jpg"
-    ]
-  }
-  ,{
-    "id": "houseOfJustice",
-    "title": "טקס הנחת אבן הפינה להיכל המשפט בירושלים",
-    "location": "רובע הכניסה לעיר וקריית הלאום, ירושלים",
-    "date": "ספטמבר 2023",
-    "description": "טקס הנחת אבן הפינה להיכל המשפט בירושלים, במעמד ראש עיריית ירושלים משה ליאון ונשיאת העליון דאז אסתר חיות",
-    "categories": "טקסים לעיריית ירושלים",
-    "images": [
-      "hosting/justice/justice-1.jpg"
     ]
   }
   ,{
@@ -112,18 +137,6 @@
     ]
   },
   {
-    "id": "shamgar",
-    "title": "טקס חנוכת רחוב לזכרו של שופט בית המשפט העליון מאיר שמגר",
-    "location": "בית המשפט העליון, ירושלים",
-    "date": "מאי 2023",
-    "description": "צילום: ארנון בוסאני",
-    "categories": "טקסים לעיריית ירושלים",
-    "images": [
-      "/hosting/shamgar/shamgar-1.jpg",
-      "/hosting/shamgar/shamgar-2.jpg"
-    ]
-  },
-  {
     "id": "concert2018",
     "title": "הנחיית קונצרט שירה וחזנות בהיכל התרבות מודיעין",
     "location": "היכל התרבות מודיעין",
@@ -133,19 +146,6 @@
     "images": [
       "/hosting/concert2018/concert2018-1.jpg",
       "/hosting/concert2018/concert2018-2.jpg"
-    ]
-  },
-  {
-    "id": "president",
-    "title": "כנס ראשי רשויות בבית הנשיא",
-    "location": "בית הנשיא, ירושלים",
-    "date": "פברואר 2022",
-    "description": "צילום: דור פזואלו",
-    "categories": "טקסים לעיריית ירושלים",
-    "images": [
-      "/hosting/president/president-1.jpg",
-      "/hosting/president/president-2.jpg",
-      "/hosting/president/president-3.jpg"
     ]
   },
   {
