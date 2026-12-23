@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Sparkles, Images, MessageSquare, ArrowLeft, Calendar, MapPin, Mic2, X, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Images, MessageSquare, ArrowLeft, Calendar, MapPin, Mic2, X, ChevronRight, ChevronLeft } from 'lucide-react';
 import galleryData from '../data/gallery.json';
 import reviewsHostingData from '../data/reviewsHosting.json';
 import featuredItems from '../data/featuredItems.json';
@@ -167,10 +167,6 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
       <section className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#18457c]/10 text-[#18457c] text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-[#ea0011]" />
-              <span>טעימה מהשטח</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
               טעימה מגלריית האירועים והטקסים
             </h2>
@@ -250,10 +246,6 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
       <section className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#18457c]/10 text-[#18457c] text-xs font-bold">
-              <MessageSquare className="w-3.5 h-3.5 text-[#ea0011]" />
-              <span>המלצות לקוחות</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
               מה אומרים על הנחיית הטקסים?
             </h2>

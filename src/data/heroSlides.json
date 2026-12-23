@@ -2,14 +2,38 @@
   "intervalSeconds": 5,
   "slides": [
     {
-      "id": "president-house",
+      "id": "1",
       "image": "/hosting-president-house.jpg",
       "alt": "משה שטרן בהנחיית אירוע בבית הנשיא",
       "caption": "משה שטרן בהנחיית אירוע בבית הנשיא"
     },
     {
-      "id": "hosting-home1",
-      "image": "/hosting-home1.jpg",
+      "id": "2",
+      "image": "/hosting/ramot/ramot-1.jpg",
+      "alt": "משה שטרן בהנחיית טקס בירושלים",
+      "caption": "משה שטרן בהנחיית טקס בירושלים"
+    },
+    {
+      "id": "3",
+      "image": "/hosting/rivlin/rivlin-1.jpg",
+      "alt": "משה שטרן בהנחיית טקס בירושלים",
+      "caption": "משה שטרן בהנחיית טקס בירושלים"
+    },
+    {
+      "id": "4",
+      "image": "/hosting/ben-yosef/ben-yosef-1.jpg",
+      "alt": "משה שטרן בהנחיית טקס בירושלים",
+      "caption": "משה שטרן בהנחיית טקס בירושלים"
+    },
+    {
+      "id": "5",
+      "image": "/hosting/jewishCoin/jewishCoin-1.jpg",
+      "alt": "משה שטרן בהנחיית טקס בירושלים",
+      "caption": "משה שטרן בהנחיית טקס בירושלים"
+    },
+{
+      "id": "6",
+      "image": "/hosting/concert2017/concert2017-3.jpg",
       "alt": "משה שטרן בהנחיית אירוע",
       "caption": "משה שטרן בהנחיית אירוע"
     }

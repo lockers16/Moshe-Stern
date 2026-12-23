@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <ul className="space-y-1.5 pr-1">
                   <li>
                     <button onClick={() => onNavigate('speeches-home')} className="hover:text-[#ea0011] transition-colors cursor-pointer">
-                      • דף הבית לנאומים
+                      • דף הבית לנאומים - המלצות
                     </button>
                   </li>
                 </ul>
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Column 3: Direct Contact (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-white/20 pb-2">
-              יצירת קשר ישירה
+              פרטי יצירת קשר
             </h4>
             <div className="space-y-2.5 text-xs text-[#d6e3f8]">
               <div className="flex items-center gap-2">
