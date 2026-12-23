@@ -18,7 +18,9 @@ interface AppProps {
 export function App({ initialTab }: AppProps) {
   const [activeTab, setActiveTab] = useState<string>(() => {
     const resolved = initialTab || getInitialTabFromLocation();
-    return resolved === 'about' ? 'home' : resolved;
+    if (resolved === 'about') return 'home';
+    if (resolved === 'speeches-reviews') return 'speeches-home';
+    return resolved;
   });
   const [initialGalleryEventId, setInitialGalleryEventId] = useState<string | null>(null);
 
@@ -97,11 +99,6 @@ export function App({ initialTab }: AppProps) {
         {/* 6. Speeches Section: Home */}
         {activeTab === 'speeches-home' && (
           <SpeechesHome onNavigate={(tab) => handleNavigate(tab)} />
-        )}
-
-        {/* 7. Speeches Section: Reviews */}
-        {activeTab === 'speeches-reviews' && (
-          <ReviewsPage type="speeches" />
         )}
 
         {/* Fallback general reviews if requested */}

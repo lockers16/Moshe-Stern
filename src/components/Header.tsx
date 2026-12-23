@@ -172,19 +172,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   <span>כתיבת תוכן ונאומים</span>
                 </button>
 
-                {/* המלצות לנאומים */}
-                <button
-                  onClick={() => handleNavClick('speeches-reviews')}
-                  className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
-                    activeTab === 'speeches-reviews'
-                      ? 'bg-white/20 text-white font-bold shadow-xs underline decoration-white decoration-2 underline-offset-4'
-                      : 'text-white/90 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <MessageSquareQuote className="w-3.5 h-3.5 text-white/90" />
-                  <span>המלצות</span>
-                </button>
-
                 {/* Switch button to Hosting - Glass / Semi-transparent style */}
                 <div className="h-5 w-px bg-white/20 mx-1 hidden lg:block" />
                 <button
@@ -315,15 +302,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               >
                 <span>דף הבית לנאומים</span>
                 <Pencil className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => handleNavClick('speeches-reviews')}
-                className={`w-full text-right px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between ${
-                  activeTab === 'speeches-reviews' ? 'bg-white/25 text-white font-bold' : 'text-white/90 hover:bg-white/10'
-                }`}
-              >
-                <span>המלצות לנאומים</span>
-                <MessageSquareQuote className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

@@ -92,11 +92,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                       • דף הבית לנאומים
                     </button>
                   </li>
-                  <li>
-                    <button onClick={() => onNavigate('speeches-reviews')} className="hover:text-[#ea0011] transition-colors cursor-pointer">
-                      • המלצות
-                    </button>
-                  </li>
                 </ul>
               </div>
             </div>

@@ -19,7 +19,6 @@ export default defineConfig(() => {
           hostingGallery: resolve(__dirname, 'hosting-gallery.html'),
           hostingReviews: resolve(__dirname, 'hosting-reviews.html'),
           speeches: resolve(__dirname, 'speeches.html'),
-          speechesReviews: resolve(__dirname, 'speeches-reviews.html'),
           contact: resolve(__dirname, 'contact.html'),
         },
       },

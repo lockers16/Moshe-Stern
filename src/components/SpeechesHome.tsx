@@ -1,7 +1,6 @@
-import React, { useState, useMemo } from 'react';
-import { MessageSquare, ArrowLeft, Pencil } from 'lucide-react';
+import React, { useState } from 'react';
+import { MessageSquare, ArrowDown, Pencil } from 'lucide-react';
 import reviewsSpeechesData from '../data/reviewsSpeeches.json';
-import featuredItems from '../data/featuredItems.json';
 import { ReviewItem } from '../types';
 import { ReviewModal } from './ReviewModal';
 import { ReviewCard } from './ReviewCard';
@@ -14,31 +13,10 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
   const reviews: ReviewItem[] = reviewsSpeechesData;
   const [selectedReview, setSelectedReview] = useState<ReviewItem | null>(null);
 
-  // Load reviews according to featuredItems.speechesReviews in order: [right, center, left]
-  const previewReviews = useMemo(() => {
-    const { right, center, left } = featuredItems.speechesReviews || {};
-    const requestedIds = [right, center, left].filter(Boolean);
-    const map = new Map(reviews.map((r) => [r.id, r]));
-    const list: ReviewItem[] = [];
-
-    requestedIds.forEach((id) => {
-      const item = map.get(id);
-      if (item && !list.some((existing) => existing.id === item.id)) {
-        list.push(item);
-      }
-    });
-
-    if (list.length < 3) {
-      for (const r of reviews) {
-        if (!list.some((existing) => existing.id === r.id)) {
-          list.push(r);
-          if (list.length === 3) break;
-        }
-      }
-    }
-
-    return list;
-  }, [reviews]);
+  const scrollToReviews = () => {
+    const el = document.getElementById('speeches-reviews-section');
+    el?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <div className="bg-[#f5f8fc] space-y-16 pb-20">
@@ -66,12 +44,12 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
               {/* Navigation Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <button
-                  onClick={() => onNavigate('speeches-reviews')}
+                  onClick={scrollToReviews}
                   className="bg-[#ea0011] hover:bg-[#c9000e] text-white px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-xl transition-all duration-200 flex items-center gap-2 cursor-pointer"
                 >
                   <MessageSquare className="w-5 h-5 text-white" />
                   <span>המלצות על תוכן ונאומים</span>
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowDown className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -84,37 +62,32 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
       </section>
 
 
-      {/* 4. Taste of Speeches Reviews */}
-      <section className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ea0011]/10 text-[#ea0011] text-xs font-bold">
-              <MessageSquare className="w-3.5 h-3.5 text-[#ea0011]" />
-              <span>המלצות לקוחות</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
-              מה מספרים מי שנעזרו בשירותי הכתיבה של משה?
-            </h2>
+      {/* All Speeches Reviews */}
+      <section
+        id="speeches-reviews-section"
+        className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right scroll-mt-24"
+      >
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ea0011]/10 text-[#ea0011] text-xs font-bold">
+            <MessageSquare className="w-3.5 h-3.5 text-[#ea0011]" />
+            <span>המלצות לקוחות</span>
           </div>
-
-          <button
-            onClick={() => onNavigate('speeches-reviews')}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#ea0011] hover:text-[#c9000e] transition-colors cursor-pointer bg-white px-4 py-2 rounded-xl border border-[#ea0011]/25 shadow-xs self-start sm:self-auto"
-          >
-            <span>לכל ההמלצות</span>
-            <ArrowLeft className="w-4 h-4" />
-          </button>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
+            מה מספרים מי שנעזרו בשירותי הכתיבה של משה?
+          </h2>
+          <p className="text-sm sm:text-base text-[#425d7e]">
+            לחצו על כל המלצה לפתיחת התוכן המלא.
+          </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6">
-          {previewReviews.map((rev) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {reviews.map((rev) => (
             <ReviewCard
               key={rev.id}
               review={rev}
               onClick={() => setSelectedReview(rev)}
               variant="speeches"
               cardStyle="speeches"
-              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[400px]"
             />
           ))}
         </div>
@@ -127,7 +100,7 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
           <div className="space-y-3 max-w-xl z-10">
             <h3 className="text-2xl sm:text-3xl font-extrabold">יש לכם אירוע בפתח וצריכים נאום מרגש?</h3>
             <p className="text-sm sm:text-base text-[#ffdad5] leading-relaxed">
-              צרו קשר עם משה שטרן כדי להפוך את הרעיון למילים.
+              צרו איתי קשר כדי להפוך את הרעיון למילים.
             </p>
           </div>
 

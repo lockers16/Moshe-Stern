@@ -5,7 +5,6 @@ export const tabToUrlMap: Record<string, string> = {
   'gallery': '/hosting-gallery',
   'hosting-reviews': '/hosting-reviews',
   'speeches-home': '/speeches',
-  'speeches-reviews': '/speeches-reviews',
   'reviews': '/hosting-reviews',
   'contact': '/contact',
 };
@@ -22,8 +21,8 @@ export const urlToTabMap: Record<string, string> = {
   '/hosting-reviews.html': 'hosting-reviews',
   '/speeches': 'speeches-home',
   '/speeches.html': 'speeches-home',
-  '/speeches-reviews': 'speeches-reviews',
-  '/speeches-reviews.html': 'speeches-reviews',
+  '/speeches-reviews': 'speeches-home',
+  '/speeches-reviews.html': 'speeches-home',
   '/contact': 'contact',
   '/contact.html': 'contact',
 };
@@ -65,7 +64,7 @@ export function getInitialTabFromLocation(): string {
   // 3. Fallback: check dataset.page if path is root '/' or unknown
   const rootEl = document.getElementById('root');
   if (rootEl?.dataset?.page && rootEl.dataset.page !== 'about') {
-    return rootEl.dataset.page;
+    return rootEl.dataset.page === 'speeches-reviews' ? 'speeches-home' : rootEl.dataset.page;
   }
 
   return 'home';

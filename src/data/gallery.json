@@ -66,6 +66,39 @@
     
   },
   {
+    "id": "steinsaltz",
+    "title": "טקס חנוכת רחוב ע\"ש הרב עדין אבן ישראל (שטיינזלץ)",
+    "location": "שכונת טבליה, ירושלים",
+    "date": "אפריל 2025",
+    "description": "צילום: ארנון בוסאני",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/steinsaltz/steinsaltz-1.jpg",
+      "/hosting/steinsaltz/steinsaltz-2.jpg",
+      "/hosting/steinsaltz/steinsaltz-3.jpg",
+      "/hosting/steinsaltz/steinsaltz-4.jpg",
+      "/hosting/steinsaltz/steinsaltz-5.jpg",
+      "/hosting/steinsaltz/steinsaltz-6.jpg",
+      "/hosting/steinsaltz/steinsaltz-7.jpg"
+    ]
+  },
+  {
+    "id": "jewishCoin",
+    "title": "טקס קריאת שם רחוב \"המטבע היהודי\" בירושלים",
+    "location": "ירושלים",
+    "date": "מאי 2022",
+    "description": "צילום: ארנון בוסאני",
+    "categories": "טקסים לעיריית ירושלים",
+    "images":
+    [
+      "/hosting/jewishCoin/jewishCoin-1.jpg",
+      "/hosting/jewishCoin/jewishCoin-2.jpg",
+      "/hosting/jewishCoin/jewishCoin-3.jpg",
+      "/hosting/jewishCoin/jewishCoin-4.jpg",
+      "/hosting/jewishCoin/jewishCoin-5.jpg"
+    ]
+  },
+  {
     "id": "ramot",
     "title": "טקס הסרת הלוט מלוח ההנצחה לזכר נרצחי הפיגוע בשכונת רמות",
     "location": "מסוף הארזים, שכונת רמות, ירושלים",
@@ -114,7 +147,7 @@
   },
   {
     "id": "concert2015",
-    "title": "הנחיית קונצרט חזנות ושירה בהיכל התרבות תל אביב",
+    "title": "קונצרט חזנות ושירה בהיכל התרבות תל אביב",
     "location": "היכל התרבות תל אביב",
     "date": "נובמבר 2015",
     "description": "",
@@ -122,7 +155,8 @@
     "images": [
       "/hosting/concert2015/concert2015-1.jpg",
       "/hosting/concert2015/concert2015-2.jpg",
-      "/hosting/concert2015/concert2015-3.jpg"
+      "/hosting/concert2015/concert2015-3.jpg",
+      "/hosting/concert2015/concert2015-4.jpg"
     ]
   },
   {
@@ -138,19 +172,21 @@
   },
   {
     "id": "concert2018",
-    "title": "הנחיית קונצרט שירה וחזנות בהיכל התרבות מודיעין",
+    "title": "קונצרט שירה וחזנות בהיכל התרבות מודיעין",
     "location": "היכל התרבות מודיעין",
-    "date": "",
-    "description": "",
+    "date": "ספטמבר 2017",
+    "description": "צילום: ליאור ישראלי",
     "categories": "הנחיית אירועים ומופעים",
     "images": [
-      "/hosting/concert2018/concert2018-1.jpg",
-      "/hosting/concert2018/concert2018-2.jpg"
+      "/hosting/concert2017/concert2017-1.jpg",
+      "/hosting/concert2017/concert2017-2.jpg",
+      "/hosting/concert2017/concert2017-3.jpg",
+      "/hosting/concert2017/concert2017-4.jpg"
     ]
   },
   {
     "id": "rivlin",
-    "title": "טקס חנוכת כיכר \"העילוי מטולוצ'ין\" - הרב יצחק צבי ריבלין בשכנות רמות",
+    "title": "טקס חנוכת כיכר \"העילוי מטולוצ'ין\", הרב יצחק צבי ריבלין, בשכנות רמות",
     "location": "שכונת רמות, ירושלים",
     "date": "מרץ 2022",
     "description": "צילום: ארנון בוסאני",

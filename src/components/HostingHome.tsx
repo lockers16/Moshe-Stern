@@ -289,7 +289,7 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
           <div className="space-y-3 max-w-xl z-10">
             <h3 className="text-2xl sm:text-3xl font-extrabold">מתכננים טקס או אירוע מיוחד?</h3>
             <p className="text-sm sm:text-base text-[#d6e3f8] leading-relaxed">
-              צרו קשר ישיר עם משה שטרן לתיאום פגישת היכרות והבטחת התאריך לאירוע שלכם.
+              צרו איתי קשר לתיאום פגישת היכרות והבטחת התאריך לאירוע שלכם.
             </p>
           </div>
 
