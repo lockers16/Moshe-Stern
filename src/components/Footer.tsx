@@ -24,8 +24,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Main Footer Columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
           
-          {/* Column 1: Brand & Bio (5 cols) */}
-          <div className="lg:col-span-5 space-y-4">
+          {/* Column 1: Brand & Bio (4 cols) */}
+          <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <Logo size="md" />
               <div>
@@ -57,12 +57,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Column 2: Quick Navigation (4 cols) */}
-          <div className="lg:col-span-4 space-y-3">
+          {/* Column 2: Quick Navigation (5 cols) */}
+          <div className="lg:col-span-5 space-y-3">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-white/20 pb-2">
               ניווט מהיר
             </h4>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#d6e3f8]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 text-xs text-[#d6e3f8]">
               <div>
                 <div className="font-bold text-white mb-1">הנחיית טקסים:</div>
                 <ul className="space-y-1.5 pr-1">
@@ -90,6 +90,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <li>
                     <button onClick={() => onNavigate('speeches-home')} className="hover:text-[#ea0011] transition-colors cursor-pointer">
                       • דף הבית לנאומים - המלצות
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-bold text-white mb-1">הובלת תפילות:</div>
+                <ul className="space-y-1.5 pr-1">
+                  <li>
+                    <button onClick={() => onNavigate('prayers-home')} className="hover:text-[#ea0011] transition-colors cursor-pointer">
+                      • דף הבית להובלת תפילות
                     </button>
                   </li>
                 </ul>

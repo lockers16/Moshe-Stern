@@ -240,8 +240,8 @@ const TruncatedReviewText: React.FC<TruncatedReviewTextProps> = ({ text, maxLine
 interface ReviewCardProps {
   review: ReviewItem;
   onClick: () => void;
-  variant?: 'hosting' | 'speeches' | 'all';
-  cardStyle?: 'hosting' | 'speeches' | 'reviews';
+  variant?: 'hosting' | 'speeches' | 'all' | 'prayers';
+  cardStyle?: 'hosting' | 'speeches' | 'reviews' | 'prayers';
   className?: string;
 }
 
@@ -270,21 +270,43 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
 
   const isSpeechesAccent = cardStyle === 'speeches';
   const isSpeechesBadge = variant === 'speeches' || cardStyle === 'speeches';
+  const isPrayers = variant === 'prayers' || cardStyle === 'prayers';
 
   const cardBorderClass = isSpeechesAccent
     ? 'border-[#ea0011]/15 hover:border-[#ea0011]/40'
+    : isPrayers
+    ? 'border-[#0ea5e9]/25 hover:border-[#0284c7]/50'
     : 'border-[#18457c]/15 hover:border-[#18457c]/40';
 
   const subjectBadgeClass = isSpeechesBadge
     ? 'bg-[#fff5f5] text-[#ea0011] border-[#ea0011]/20'
+    : isPrayers
+    ? 'bg-[#e0f2fe] text-[#18457c] border-[#0ea5e9]/25'
     : 'bg-[#eef3f8] text-[#18457c] border-[#18457c]/10';
 
-  const quoteColorClass = isSpeechesAccent ? 'text-[#ea0011]/20' : 'text-[#18457c]/20';
-  const footerBorderClass = isSpeechesAccent ? 'border-gray-100' : 'border-[#18457c]/10';
-  const avatarBorderClass = isSpeechesAccent ? 'border-[#ea0011]/20' : 'border-[#18457c]/20';
+  const quoteColorClass = isSpeechesAccent
+    ? 'text-[#ea0011]/20'
+    : isPrayers
+    ? 'text-[#0ea5e9]/30'
+    : 'text-[#18457c]/20';
+  const footerBorderClass = isSpeechesAccent
+    ? 'border-gray-100'
+    : isPrayers
+    ? 'border-[#0ea5e9]/15'
+    : 'border-[#18457c]/10';
+  const avatarBorderClass = isSpeechesAccent
+    ? 'border-[#ea0011]/20'
+    : isPrayers
+    ? 'border-[#0ea5e9]/35'
+    : 'border-[#18457c]/20';
   const avatarFallbackClass = isSpeechesAccent
     ? 'bg-[#ea0011]/10 text-[#ea0011]'
+    : isPrayers
+    ? 'bg-[#e0f2fe] text-[#18457c]'
     : 'bg-[#18457c]/10 text-[#18457c]';
+  const readMoreColorClass = isPrayers ? 'text-[#0284c7]' : 'text-[#ea0011]';
+  const starColorClass = isPrayers ? 'text-[#0284c7]' : 'text-[#ea0011]';
+  const starFillClass = isPrayers ? 'fill-[#0284c7] text-[#0284c7]' : 'fill-[#ea0011] text-[#ea0011]';
 
   const hasAuthorInfo = Boolean(
     review.name?.trim() || review.role?.trim() || review.date?.trim() || review.avatarUrl
@@ -298,9 +320,9 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       {/* Top bar: Stars & Subject */}
       <div className="flex items-center justify-between gap-2 mb-4">
         {hasRating ? (
-          <div className="flex items-center text-[#ea0011]">
+          <div className={`flex items-center ${starColorClass}`}>
             {Array.from({ length: review.rating! }).map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-[#ea0011] text-[#ea0011]" />
+              <Star key={i} className={`w-4 h-4 ${starFillClass}`} />
             ))}
           </div>
         ) : (
@@ -323,13 +345,17 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
 
         {/* Read more & Attachment Badge Row */}
         <div className="flex items-center justify-between gap-2 pt-2">
-          <span className="text-xs font-bold text-[#ea0011] group-hover:underline">
+          <span className={`text-xs font-bold ${readMoreColorClass} group-hover:underline`}>
             קראו עוד...
           </span>
 
           {isPdf && (
             <div
-              className="flex items-center gap-1 text-[11px] font-bold text-[#ea0011] bg-[#ea0011]/10 px-2.5 py-1 rounded-lg border border-[#ea0011]/20 shrink-0"
+              className={`flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg border shrink-0 ${
+                isPrayers
+                  ? 'text-[#0284c7] bg-[#e0f2fe] border-[#0ea5e9]/30'
+                  : 'text-[#ea0011] bg-[#ea0011]/10 border-[#ea0011]/20'
+              }`}
               title="מצורף קובץ PDF מלא"
             >
               <FileText className="w-3.5 h-3.5" />

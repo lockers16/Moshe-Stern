@@ -5,6 +5,7 @@ export const tabToUrlMap: Record<string, string> = {
   'gallery': '/hosting-gallery',
   'hosting-reviews': '/hosting-reviews',
   'speeches-home': '/speeches',
+  'prayers-home': '/prayers',
   'reviews': '/hosting-reviews',
   'contact': '/contact',
 };
@@ -23,6 +24,8 @@ export const urlToTabMap: Record<string, string> = {
   '/speeches.html': 'speeches-home',
   '/speeches-reviews': 'speeches-home',
   '/speeches-reviews.html': 'speeches-home',
+  '/prayers': 'prayers-home',
+  '/prayers.html': 'prayers-home',
   '/contact': 'contact',
   '/contact.html': 'contact',
 };

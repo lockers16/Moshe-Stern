@@ -22,11 +22,22 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
     <div className="bg-[#f5f8fc] space-y-16 pb-20">
       
       {/* 1. Hero Section for Speeches & Writing */}
-      <section className="relative overflow-hidden pt-10 pb-16 md:pt-14 md:pb-20 border-b border-[#ea0011]/15 bg-gradient-to-b from-[#fff5f5] via-[#fdf8f8] to-[#f5f8fc]">
+      <section className="relative overflow-hidden py-12 md:py-16 min-h-[340px] md:min-h-[400px] flex items-center border-b border-[#ea0011]/15 bg-gradient-to-b from-[#fff5f5] via-[#fdf8f8] to-[#f5f8fc]">
+        {/* Full-height uncropped podium image on the left, fading smoothly into the background toward the text */}
+        <img
+          src="/speeches-podium-hero.jpg"
+          alt="פודיום ריק עם מיקרופונים על במה לקראת נאום"
+          referrerPolicy="no-referrer"
+          className="absolute inset-y-0 left-0 h-full w-auto max-w-none pointer-events-none z-0 opacity-25 md:opacity-55 lg:opacity-95 [mask-image:linear-gradient(to_right,black_0%,black_42%,transparent_94%)] [-webkit-mask-image:linear-gradient(to_right,black_0%,black_42%,transparent_94%)]"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#fff5f5]/20 via-transparent to-[#f5f8fc]/30 pointer-events-none z-0"
+          aria-hidden="true"
+        />
         <div className="diagonal-stripe-red opacity-20" />
         <div className="diagonal-stripe-navy opacity-10" />
 
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 relative z-10">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             {/* Right: Text & Action */}
@@ -68,10 +79,6 @@ export const SpeechesHome: React.FC<SpeechesHomeProps> = ({ onNavigate }) => {
         className="max-w-[1280px] mx-auto px-4 md:px-8 space-y-8 text-right scroll-mt-24"
       >
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ea0011]/10 text-[#ea0011] text-xs font-bold">
-            <MessageSquare className="w-3.5 h-3.5 text-[#ea0011]" />
-            <span>המלצות לקוחות</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#112b4e]">
             מה מספרים מי שנעזרו בשירותי הכתיבה של משה?
           </h2>

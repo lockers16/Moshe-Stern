@@ -6,7 +6,22 @@ import FormattedText from './FormattedText';
 interface ReviewModalProps {
   review: ReviewItem | null;
   onClose: () => void;
-  type?: 'hosting' | 'speeches' | 'all';
+  type?: 'hosting' | 'speeches' | 'all' | 'prayers';
+}
+
+function normalizeAttachmentUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:')
+  ) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
 }
 
 export const ReviewModal: React.FC<ReviewModalProps> = ({
@@ -19,29 +34,28 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   if (!review) return null;
 
   // Extract attachment details (string or object)
-  let attachmentUrl = '';
+  let rawAttachmentUrl = '';
   let attachmentType: 'pdf' | 'image' = 'image';
 
   if (typeof review.attachment === 'string' && review.attachment.trim() !== '') {
-    attachmentUrl = review.attachment.trim();
-    if (attachmentUrl.toLowerCase().endsWith('.pdf')) {
-      attachmentType = 'pdf';
-    } else {
-      attachmentType = 'image';
-    }
+    rawAttachmentUrl = review.attachment.trim();
+    attachmentType = rawAttachmentUrl.toLowerCase().endsWith('.pdf') ? 'pdf' : 'image';
   } else if (typeof review.attachment === 'object' && review.attachment && review.attachment.url) {
-    attachmentUrl = review.attachment.url;
+    rawAttachmentUrl = review.attachment.url;
     attachmentType =
       review.attachment.type ||
-      (attachmentUrl.toLowerCase().endsWith('.pdf') ? 'pdf' : 'image');
+      (rawAttachmentUrl.toLowerCase().endsWith('.pdf') ? 'pdf' : 'image');
   }
 
+  const attachmentUrl = normalizeAttachmentUrl(rawAttachmentUrl);
   const hasAttachment = Boolean(attachmentUrl);
-  const isPdf = attachmentType === 'pdf';
 
   const isSpeeches = type === 'speeches';
+  const isPrayers = type === 'prayers';
   const themeButtonClass = isSpeeches
     ? 'bg-[#ea0011] hover:bg-[#c9000e] text-white shadow-md shadow-[#ea0011]/25'
+    : isPrayers
+    ? 'bg-[#0284c7] hover:bg-[#0369a1] text-white shadow-md shadow-[#0284c7]/25'
     : 'bg-[#18457c] hover:bg-[#123662] text-white shadow-md shadow-[#18457c]/25';
 
   const handleAttachmentClick = () => {
@@ -76,7 +90,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
           <div className="flex items-center justify-between flex-wrap gap-2 pt-1 pl-8">
             {/* Rating Stars - Only if rating > 0 */}
             {review.rating && review.rating > 0 ? (
-              <div className="flex text-[#ea0011] text-lg tracking-wide">
+              <div className={`flex text-lg tracking-wide ${isPrayers ? 'text-[#0284c7]' : 'text-[#ea0011]'}`}>
                 {Array.from({ length: review.rating }).map((_, i) => (
                   <span key={i}>★</span>
                 ))}
@@ -90,6 +104,8 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
               <span className={`text-xs font-bold px-3 py-1 rounded-md border ${
                 isSpeeches
                   ? 'bg-[#fff5f5] text-[#ea0011] border-[#ea0011]/20'
+                  : isPrayers
+                  ? 'bg-[#e0f2fe] text-[#18457c] border-[#0ea5e9]/25'
                   : 'bg-[#eef3f8] text-[#18457c] border-[#18457c]/10'
               }`}>
                 {review.subject}
@@ -99,7 +115,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
 
           {/* Quote Icon & Full Content */}
           <div className="space-y-3">
-            <Quote className={`w-8 h-8 opacity-30 -mb-2 ${isSpeeches ? 'text-[#ea0011]' : 'text-[#18457c]'}`} />
+            <Quote className={`w-8 h-8 opacity-30 -mb-2 ${isSpeeches ? 'text-[#ea0011]' : isPrayers ? 'text-[#0284c7]' : 'text-[#18457c]'}`} />
             <p className="text-base sm:text-lg text-[#112b4e] leading-relaxed font-serif whitespace-pre-line">
               ״<FormattedText text={review.content} />״
             </p>
@@ -179,7 +195,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
           >
             <div className="px-5 py-3.5 bg-[#f8fafc] border-b border-gray-200 flex items-center justify-between">
               <div className="text-sm font-bold text-[#112b4e] flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-[#ea0011]" />
+                <ImageIcon className={`w-4 h-4 ${isPrayers ? 'text-[#0284c7]' : isSpeeches ? 'text-[#ea0011]' : 'text-[#18457c]'}`} />
                 <span>
                   {review.name && review.name.trim() !== ''
                     ? `המלצה מלאה – ${review.name}`

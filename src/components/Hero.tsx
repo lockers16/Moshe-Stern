@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Images, BookOpen, Mail } from 'lucide-react';
+import { Images, BookOpen, Pencil, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import heroSlidesData from '../data/heroSlides.json';
 
@@ -107,15 +107,26 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 className="bg-white hover:bg-[#fff5f5] text-[#ea0011] border-2 border-[#ea0011]/25 hover:border-[#ea0011] px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer shadow-sm hover:shadow-md group"
               >
                 <div className="w-8 h-8 rounded-lg bg-[#ea0011]/10 group-hover:bg-[#ea0011] group-hover:text-white text-[#ea0011] flex items-center justify-center transition-colors">
-                  <BookOpen className="w-4 h-4 text-[#ea0011] group-hover:text-white" />
+                  <Pencil className="w-4 h-4 text-[#ea0011] group-hover:text-white" />
                 </div>
                 <span>כתיבת תוכן ונאומים</span>
               </button>
 
-              {/* 3. יצירת קשר */}
+              {/* 3. הובלת תפילות */}
+              <button
+                onClick={() => onNavigate('prayers-home')}
+                className="bg-white hover:bg-[#f0f9ff] text-[#18457c] border-2 border-[#0ea5e9]/35 hover:border-[#0284c7] px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer shadow-sm hover:shadow-md group"
+              >
+                <div className="w-8 h-8 rounded-lg bg-[#e0f2fe] group-hover:bg-[#0284c7] group-hover:text-white text-[#0284c7] flex items-center justify-center transition-colors">
+                  <BookOpen className="w-4 h-4 text-[#0284c7] group-hover:text-white" />
+                </div>
+                <span>הובלת תפילות</span>
+              </button>
+
+              {/* 4. יצירת קשר */}
               <button
                 onClick={() => onNavigate('contact')}
-                className="sm:col-span-2 bg-[#18457c] hover:bg-[#123662] text-white px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
+                className="bg-[#18457c] hover:bg-[#123662] text-white px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-md hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
               >
                 <Mail className="w-4 h-4 text-[#ffdad5]" />
                 <span>דברו איתי</span>

@@ -7,6 +7,7 @@ import { GalleryEventItem, ReviewItem } from '../types';
 import { ReviewModal } from './ReviewModal';
 import { ReviewCard } from './ReviewCard';
 import FormattedText from './FormattedText';
+import { GalleryCoverImage } from './GalleryCoverImage';
 
 interface HostingHomeProps {
   onNavigate: (tabId: string, eventId?: string) => void;
@@ -149,12 +150,6 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
                   alt="משה שטרן מנחה אירוע"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#112b4e]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 right-4 z-10 text-white">
-                  <span className="px-3 py-1 bg-[#18457c]/90 text-white backdrop-blur-md text-xs font-bold rounded-lg border border-white/20">
-                    הנחיית טקסים מקצועית
-                  </span>
-                </div>
               </div>
             </div>
 
@@ -194,7 +189,7 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
                 className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-[#18457c]/15 cursor-pointer flex flex-col justify-between w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[400px]"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#18457c]">
-                  <img
+                  <GalleryCoverImage
                     src={coverImage}
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

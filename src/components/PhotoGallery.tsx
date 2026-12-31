@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X, MapPin, Calendar, Sparkles, Images, ZoomI
 import galleryData from '../data/gallery.json';
 import { GalleryEventItem } from '../types';
 import FormattedText from './FormattedText';
+import { GalleryCoverImage } from './GalleryCoverImage';
 
 interface PhotoGalleryProps {
   initialEventId?: string | null;
@@ -94,9 +95,8 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18457c]/10 text-[#18457c] text-xs font-bold shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#ea0011]" />
-            <span>תיעוד רגעים וטקסים</span>
+          <div className="inline-flex items-center justify-center p-2.5 rounded-full bg-[#18457c]/10 shadow-sm">
+            <Sparkles className="w-4 h-4 text-[#ea0011]" />
           </div>
           <h1 className="text-3xl md:text-5xl font-extrabold text-[#112b4e] tracking-tight">
             גלריית אירועים
@@ -144,7 +144,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
               >
                 {/* Cover Image Container */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#18457c]">
-                  <img
+                  <GalleryCoverImage
                     src={coverImage}
                     alt={item.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

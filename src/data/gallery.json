@@ -18,10 +18,11 @@
     "title": "טקס הנחת אבן הפינה להיכל המשפט בירושלים",
     "location": "רובע הכניסה לעיר וקריית הלאום, ירושלים",
     "date": "ספטמבר 2023",
-    "description": "טקס הנחת אבן הפינה להיכל המשפט בירושלים, במעמד ראש עיריית ירושלים משה ליאון ונשיאת העליון דאז אסתר חיות",
+    "description": "טקס הנחת אבן הפינה להיכל המשפט בירושלים, במעמד ראש עיריית ירושלים משה ליאון ונשיאת העליון דאז אסתר חיות; צילום: ארנון בוסאני",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
-      "hosting/justice/justice-1.jpg"
+      "/hosting/justice/justice-1.jpg",
+      "/hosting/justice/justice-2.jpg"
     ]
   }
   ,{
@@ -33,7 +34,8 @@
     "categories": "טקסים לעיריית ירושלים",
     "images": [
       "/hosting/shamgar/shamgar-1.jpg",
-      "/hosting/shamgar/shamgar-2.jpg"
+      "/hosting/shamgar/shamgar-2.jpg",
+      "/hosting/shamgar/shamgar-3.jpg"
     ]
   },{
     "id": "yaakovNeeman",
@@ -43,7 +45,7 @@
     "description": "",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
-      "hosting/neeman/neeman-1.jpg"
+      "/hosting/neeman/neeman-1.jpg"
     ]
   }
   ,
@@ -55,26 +57,100 @@
     "description": "צילום: ארנון בוסאני",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
-      "hosting/ben-yosef/ben-yosef-1.jpg",
-      "hosting/ben-yosef/ben-yosef-2.jpg",
-      "hosting/ben-yosef/ben-yosef-3.jpg",
-      "hosting/ben-yosef/ben-yosef-4.jpg",
-      "hosting/ben-yosef/ben-yosef-5.jpg",
-      "hosting/ben-yosef/ben-yosef-6.jpg",
-      "hosting/ben-yosef/ben-yosef-7.jpg"
+      "/hosting/ben-yosef/ben-yosef-2.jpg",
+      "/hosting/ben-yosef/ben-yosef-3.jpg",
+      "/hosting/ben-yosef/ben-yosef-4.jpg",
+      "/hosting/ben-yosef/ben-yosef-5.jpg",
+      "/hosting/ben-yosef/ben-yosef-6.jpg",
+      "/hosting/ben-yosef/ben-yosef-7.jpg"
     ]  
     
   },
   {
+    "id": "neveYaakov24",
+    "title": "טקס לזכר נרצחי הפיגוע בשכונת נווה יעקב",
+    "location": "שכונת נווה יעקב, ירושלים",
+    "date": "ינואר 2024",
+    "description": "",
+    "categories": "טקסים לעיריית ירושלים, טקסי זיכרון והנצחה",
+    "images": [
+      "/hosting/neveYaakov24/neveYaakov24-1.jpg"
+    ]
+  },
+  {
+    "id": "shapira",
+    "title": "טקס חנוכת כיכר ע\"ש השר יוסק'ה שפירא בשכונת  גבעת מרדכי בירושלים",
+    "location": "שכונת גבעת מרדכי, ירושלים",
+    "date": "מרץ 2023",
+    "description": "",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/shapira/shapira-1.jpg",
+      "/hosting/shapira/shapira-2.jpg",
+      "/hosting/shapira/shapira-3.jpg"
+    ]
+  },
+  {
     "id": "neveYaakov23",
-    "title": "טקס נטיעת עץ לזכר נרצחי הפיגוע בשכונת נווה יעקב במעמד ראש הממשלה",
+    "title": "טקס נטיעת עץ לזכר נרצחי הפיגוע בשכונת נווה יעקב במעמד ראש הממשלה ושרים",
     "location": "שכונת נווה יעקב, ירושלים",
     "date": "פברואר 2023",
     "description": "",
     "categories": "טקסים לעיריית ירושלים, טקסי זיכרון והנצחה",
     "images": [
-      "/hosting/neveYaakov23/neveYaakov23-1.jpg"
+      "/hosting/neveYaakov23/neveYaakov23-1.jpg",
+      "/hosting/neveYaakov23/neveYaakov23-2.jpg",
+      "/hosting/neveYaakov23/neveYaakov23-3.jpg",
+      "/hosting/neveYaakov23/neveYaakov23-4.jpg"
     ]
+  },
+  {
+    "id": "jerusalem50",
+    "title": "אירועי חגיגות 50 שנה לאיחוד ירושלים במודיעין מכבים רעות",
+    "location": "פארק ענבה, מודיעין מכבים רעות",
+    "date": "מאי 2017",
+    "description": "",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/jerusalem50/jerusalem50-1.jpg",
+      "/hosting/jerusalem50/jerusalem50-2.jpg"
+    ]
+  },
+  {
+    "id": "jerusalem2016",
+    "title": "אירוע עירוני במודיעין לרגל יום ירושלים  תשע\"ו - 2016",
+    "location": "מודיעין",
+    "date": "יוני 2016",
+    "description": "",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/jerusalem2016/jerusalem2016-1.jpg"
+    ]
+
+  },
+  {
+    "id": "jerusalem2015",
+    "title": "אירוע עירוני במודיעין לרגל יום ירושלים  תשע\"ה - 2015",
+    "location": "מודיעין",
+    "date": "מאי 2015",
+    "description": "",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/jerusalem2015/jerusalem2015-1.jpg"
+    ]
+
+  },
+  {
+    "id": "givatayim",
+    "title": "מופע בהיכל התרבות בגבעתיים",
+    "location": "היכל התרבות גבעתיים",
+    "date": "מאי 2018",
+    "description": "",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/givatayim/givatayim-1.jpg"
+    ]
+
   },
   {
     "id": "steinsaltz",
@@ -110,6 +186,46 @@
     ]
   },
   {
+    "id": "tiberias",
+    "title": "מופע לכבוד יום ירושלים תשע\"ה בטבריה",
+    "location": "טבריה",
+    "date": "מאי 2015",
+    "description": "מופע עירוני חגיגי בהשתתפות דוד ד'אור וישי ריבו",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/tiberias/tiberias-1.jpg",
+      "/hosting/tiberias/tiberias-2.jpg"
+    ]
+    
+  },
+  {
+      "id": "yafe",
+      "title": "טקס חנוכת כיכר ע\"ש משה אברהם יפה (\"המייג'ור\") בירושלים",
+      "location": "שכונת מלחה, ירושלים",
+      "date": "דצמבר 2022",
+      "description": "",
+      "categories": "טקסים לעיריית ירושלים",
+      "images": [
+        "/hosting/yafe/yafe-1.jpg",
+        "/hosting/yafe/yafe-2.jpg",
+        "/hosting/yafe/yafe-3.jpg"
+      ]
+  },
+  {
+    "id": "piron",
+    "title": "טקס חנוכת כיכר ע\"ש הרב הראשי לצה\"ל, מרדכי פירון",
+    "location": "שכונת בית וגן, ירושלים",
+    "date": "מאי 2023",
+    "description": "",
+    "categories": "טקסים לעיריית ירושלים",
+    "images": [
+      "/hosting/piron/piron-1.jpg",
+      "/hosting/piron/piron-2.jpg",
+      "/hosting/piron/piron-3.jpg",
+      "/hosting/piron/piron-4.jpg"
+    ]
+  },
+  {
     "id": "ramot",
     "title": "טקס הסרת הלוט מלוח ההנצחה לזכר נרצחי הפיגוע בשכונת רמות",
     "location": "מסוף הארזים, שכונת רמות, ירושלים",
@@ -117,12 +233,12 @@
     "description": "צילום: ארנון בוסאני",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
-      "hosting/ramot/ramot-1.jpg",
-      "hosting/ramot/ramot-2.jpg",
-      "hosting/ramot/ramot-3.jpg",
-      "hosting/ramot/ramot-4.jpg",
-      "hosting/ramot/ramot-5.jpg",
-      "hosting/ramot/ramot-6.jpg"
+      "/hosting/ramot/ramot-1.jpg",
+      "/hosting/ramot/ramot-2.jpg",
+      "/hosting/ramot/ramot-3.jpg",
+      "/hosting/ramot/ramot-4.jpg",
+      "/hosting/ramot/ramot-5.jpg",
+      "/hosting/ramot/ramot-6.jpg"
     ]
   }
   ,{
@@ -133,12 +249,24 @@
     "description": "צילום: ארנון בוסאני",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
+      "/hosting/communities4-25/ARNO4276-2.jpg",
       "/hosting/communities4-25/ARNO4243-3.jpg",
       "/hosting/communities4-25/ARNO4183-2.jpg",
       "/hosting/communities4-25/ARNO4274-2.jpg",
       "/hosting/communities4-25/ARNO4237-2.jpg",
-      "/hosting/communities4-25/ARNO4276-2.jpg",
       "/hosting/communities4-25/ARNO4295.jpg"
+    ]
+  },
+  {
+    "id": "kfarSava",
+    "title": "קונצרט חזנות בכפר סבא",
+    "location": "כפר סבא",
+    "date": "יוני 2015",
+    "description": "",
+    "categories": "הנחיית אירועים ומופעים",
+    "images": [
+      "/hosting/kfarSava/kfarSava-1.jpg",
+      "/hosting/kfarSava/kfarSava-2.jpg"
     ]
   },
   {
@@ -178,7 +306,8 @@
     "description": "צילום: ארנון בוסאני",
     "categories": "טקסים לעיריית ירושלים",
     "images": [
-      "/hosting/binyaminElon/elon.jpg"
+      "/hosting/binyaminElon/elon-1.jpg",
+      "/hosting/binyaminElon/elon-2.jpg"
     ]
   },
   {

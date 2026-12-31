@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HostingHome } from './components/HostingHome';
 import { SpeechesHome } from './components/SpeechesHome';
+import { PrayersHome } from './components/PrayersHome';
 import { PhotoGallery } from './components/PhotoGallery';
 import { ReviewsPage } from './components/ReviewsPage';
 import { ContactSection } from './components/ContactSection';
@@ -99,6 +100,11 @@ export function App({ initialTab }: AppProps) {
         {/* 6. Speeches Section: Home */}
         {activeTab === 'speeches-home' && (
           <SpeechesHome onNavigate={(tab) => handleNavigate(tab)} />
+        )}
+
+        {/* 7. Prayers Section: Single Page Home (Gallery + Reviews) */}
+        {activeTab === 'prayers-home' && (
+          <PrayersHome onNavigate={(tab) => handleNavigate(tab)} />
         )}
 
         {/* Fallback general reviews if requested */}

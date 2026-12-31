@@ -19,6 +19,7 @@ export default defineConfig(() => {
           hostingGallery: resolve(__dirname, 'hosting-gallery.html'),
           hostingReviews: resolve(__dirname, 'hosting-reviews.html'),
           speeches: resolve(__dirname, 'speeches.html'),
+          prayers: resolve(__dirname, 'prayers.html'),
           contact: resolve(__dirname, 'contact.html'),
         },
       },
