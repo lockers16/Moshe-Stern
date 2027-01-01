@@ -169,7 +169,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
                   </div>
 
                   {/* Hover action button */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                     <span className="px-4 py-2 rounded-xl bg-white/95 text-[#18457c] text-xs font-bold shadow-lg flex items-center gap-1.5 backdrop-blur-sm transform translate-y-2 group-hover:translate-y-0 transition-transform">
                       <ZoomIn className="w-4 h-4 text-[#ea0011]" />
                       <span>לפתיחת אלבום האירוע</span>
@@ -285,7 +285,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
 
               return (
                 <>
-                  <div className="relative bg-[#0d223c] flex items-center justify-center min-h-[320px] sm:min-h-[420px] max-h-[55vh] overflow-hidden select-none">
+                  <div
+                    className="relative bg-[#0d223c] flex items-center justify-center min-h-[320px] sm:min-h-[420px] max-h-[55vh] overflow-hidden protected-media"
+                    onContextMenu={(e) => e.preventDefault()}
+                  >
                     <GalleryStageItem media={currentMedia} title={selectedEvent.title} index={safeIndex} />
 
                     {/* Navigation Arrows */}
@@ -310,7 +313,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
 
                     {/* Counter Pill (overlay for images only so it never blocks video controls) */}
                     {!currentMedia.isVideo && (
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-sm">
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-sm z-10 pointer-events-none">
                         תמונה {safeIndex + 1} מתוך {selectedMedia.length}
                       </div>
                     )}
@@ -331,7 +334,8 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ initialEventId }) =>
                         <button
                           key={`${mediaItem.url}-${idx}`}
                           onClick={() => setCurrentImageIndex(idx)}
-                          className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                          onContextMenu={(e) => e.preventDefault()}
+                          className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer protected-media ${
                             safeIndex === idx
                               ? 'border-[#ea0011] scale-105 shadow-md ring-2 ring-[#ea0011]/30'
                               : 'border-transparent opacity-65 hover:opacity-100'

@@ -36,8 +36,11 @@ export const GalleryCoverImage: React.FC<GalleryCoverImageProps> = ({
       ref={imgRef}
       src={src}
       alt={alt}
+      draggable={false}
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
       onLoad={(e) => checkOrientation(e.currentTarget)}
-      className={`${className} ${isPortrait ? 'object-top' : 'object-center'}`}
+      className={`${className} protected-media ${isPortrait ? 'object-top' : 'object-center'}`}
     />
   );
 };

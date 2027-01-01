@@ -92,3 +92,12 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Deter accidental or casual saving/dragging of gallery media */
+.protected-media {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+

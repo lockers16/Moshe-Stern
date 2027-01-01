@@ -357,7 +357,10 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
 
               return (
                 <>
-                  <div className="relative bg-[#0d223c] flex items-center justify-center min-h-[320px] sm:min-h-[420px] max-h-[55vh] overflow-hidden select-none">
+                  <div
+                    className="relative bg-[#0d223c] flex items-center justify-center min-h-[320px] sm:min-h-[420px] max-h-[55vh] overflow-hidden protected-media"
+                    onContextMenu={(e) => e.preventDefault()}
+                  >
                     <GalleryStageItem media={currentMedia} title={selectedEvent.title} index={safeIndex} />
 
                     {/* Navigation Arrows */}
@@ -382,7 +385,7 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
 
                     {/* Counter Pill (overlay for images only so it never blocks video controls) */}
                     {!currentMedia.isVideo && (
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-sm">
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-sm z-10 pointer-events-none">
                         תמונה {safeIndex + 1} מתוך {selectedMedia.length}
                       </div>
                     )}
@@ -403,7 +406,8 @@ export const HostingHome: React.FC<HostingHomeProps> = ({ onNavigate }) => {
                         <button
                           key={`${mediaItem.url}-${idx}`}
                           onClick={() => setCurrentImageIndex(idx)}
-                          className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                          onContextMenu={(e) => e.preventDefault()}
+                          className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer protected-media ${
                             safeIndex === idx
                               ? 'border-[#ea0011] scale-105 shadow-md ring-2 ring-[#ea0011]/30'
                               : 'border-transparent opacity-65 hover:opacity-100'

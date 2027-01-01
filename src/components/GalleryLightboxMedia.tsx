@@ -43,6 +43,10 @@ interface GalleryCardCoverProps {
   showPlayBadgeOnVideo?: boolean;
 }
 
+const preventMediaAction = (e: React.SyntheticEvent) => {
+  e.preventDefault();
+};
+
 export const GalleryCardCover: React.FC<GalleryCardCoverProps> = ({
   media,
   alt,
@@ -51,11 +55,31 @@ export const GalleryCardCover: React.FC<GalleryCardCoverProps> = ({
   showPlayBadgeOnVideo = true,
 }) => {
   if (!media) {
-    return <GalleryCoverImage src={fallbackImage} alt={alt} className={imgClassName} />;
+    return (
+      <>
+        <GalleryCoverImage src={fallbackImage} alt={alt} className={imgClassName} />
+        <div
+          className="absolute inset-0 z-[1] protected-media"
+          onContextMenu={preventMediaAction}
+          onDragStart={preventMediaAction}
+          aria-hidden="true"
+        />
+      </>
+    );
   }
 
   if (!media.isVideo) {
-    return <GalleryCoverImage src={media.url} alt={alt} className={imgClassName} />;
+    return (
+      <>
+        <GalleryCoverImage src={media.url} alt={alt} className={imgClassName} />
+        <div
+          className="absolute inset-0 z-[1] protected-media"
+          onContextMenu={preventMediaAction}
+          onDragStart={preventMediaAction}
+          aria-hidden="true"
+        />
+      </>
+    );
   }
 
   return (
@@ -68,8 +92,13 @@ export const GalleryCardCover: React.FC<GalleryCardCoverProps> = ({
           muted
           playsInline
           preload="metadata"
+          controlsList="nodownload"
+          disablePictureInPicture
+          draggable={false}
+          onContextMenu={preventMediaAction}
+          onDragStart={preventMediaAction}
           aria-label={alt}
-          className={imgClassName}
+          className={`${imgClassName} protected-media pointer-events-none`}
         />
       ) : (
         <div className="w-full h-full bg-[#112b4e] flex items-center justify-center">
@@ -77,8 +106,15 @@ export const GalleryCardCover: React.FC<GalleryCardCoverProps> = ({
         </div>
       )}
 
+      <div
+        className="absolute inset-0 z-[1] protected-media"
+        onContextMenu={preventMediaAction}
+        onDragStart={preventMediaAction}
+        aria-hidden="true"
+      />
+
       {showPlayBadgeOnVideo && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="absolute inset-0 z-[2] flex items-center justify-center pointer-events-none">
           <span className="w-12 h-12 rounded-full bg-black/55 backdrop-blur-sm border border-white/40 text-white flex items-center justify-center shadow-lg">
             <Play className="w-5 h-5 fill-white mr-0.5" />
           </span>
@@ -101,7 +137,10 @@ export const GalleryStageItem: React.FC<GalleryStageItemProps> = ({
 }) => {
   if (media.kind === 'youtube' || media.kind === 'vimeo') {
     return (
-      <div className="w-full max-w-4xl aspect-video max-h-[55vh] bg-black flex items-center justify-center">
+      <div
+        className="w-full max-w-4xl aspect-video max-h-[55vh] bg-black flex items-center justify-center protected-media"
+        onContextMenu={preventMediaAction}
+      >
         <iframe
           key={media.embedUrl}
           src={media.embedUrl}
@@ -120,20 +159,40 @@ export const GalleryStageItem: React.FC<GalleryStageItemProps> = ({
         key={media.url}
         src={media.url}
         controls
+        controlsList="nodownload"
+        disablePictureInPicture
         playsInline
         preload="metadata"
+        draggable={false}
+        onContextMenu={preventMediaAction}
+        onDragStart={preventMediaAction}
         aria-label={`${title} - סרטון ${index + 1}`}
-        className="max-h-[55vh] w-auto max-w-full bg-black outline-none"
+        className="max-h-[55vh] w-auto max-w-full bg-black outline-none protected-media"
       />
     );
   }
 
   return (
-    <img
-      src={media.url}
-      alt={`${title} - תמונה ${index + 1}`}
-      className="max-h-[55vh] w-auto max-w-full object-contain transition-all duration-300"
-    />
+    <div
+      className="relative flex items-center justify-center max-h-[55vh] max-w-full protected-media"
+      onContextMenu={preventMediaAction}
+      onDragStart={preventMediaAction}
+    >
+      <img
+        src={media.url}
+        alt={`${title} - תמונה ${index + 1}`}
+        draggable={false}
+        onContextMenu={preventMediaAction}
+        onDragStart={preventMediaAction}
+        className="max-h-[55vh] w-auto max-w-full object-contain transition-all duration-300 protected-media pointer-events-none"
+      />
+      <div
+        className="absolute inset-0 z-[1] protected-media"
+        onContextMenu={preventMediaAction}
+        onDragStart={preventMediaAction}
+        aria-hidden="true"
+      />
+    </div>
   );
 };
 
@@ -151,18 +210,28 @@ export const GalleryThumbnailContent: React.FC<GalleryThumbnailContentProps> = (
       <img
         src={media.url}
         alt={`תמונה ממוזערת ${index + 1}`}
-        className="w-full h-full object-cover"
+        draggable={false}
+        onContextMenu={preventMediaAction}
+        onDragStart={preventMediaAction}
+        className="w-full h-full object-cover protected-media pointer-events-none"
       />
     );
   }
 
   return (
-    <span className="relative block w-full h-full bg-[#112b4e]">
+    <span
+      className="relative block w-full h-full bg-[#112b4e] protected-media"
+      onContextMenu={preventMediaAction}
+      onDragStart={preventMediaAction}
+    >
       {media.thumbnailUrl ? (
         <img
           src={media.thumbnailUrl}
           alt={`סרטון ממוזער ${index + 1}`}
-          className="w-full h-full object-cover"
+          draggable={false}
+          onContextMenu={preventMediaAction}
+          onDragStart={preventMediaAction}
+          className="w-full h-full object-cover protected-media pointer-events-none"
         />
       ) : media.kind === 'video' ? (
         <video
@@ -170,15 +239,20 @@ export const GalleryThumbnailContent: React.FC<GalleryThumbnailContentProps> = (
           muted
           playsInline
           preload="metadata"
+          controlsList="nodownload"
+          disablePictureInPicture
+          draggable={false}
+          onContextMenu={preventMediaAction}
+          onDragStart={preventMediaAction}
           aria-label={`סרטון ממוזער ${index + 1}`}
-          className="w-full h-full object-cover pointer-events-none"
+          className="w-full h-full object-cover protected-media pointer-events-none"
         />
       ) : (
         <span className="w-full h-full flex items-center justify-center">
           <Video className="w-5 h-5 text-white/70" />
         </span>
       )}
-      <span className="absolute inset-0 bg-black/35 flex items-center justify-center">
+      <span className="absolute inset-0 bg-black/35 flex items-center justify-center pointer-events-none">
         <span className="w-6 h-6 rounded-full bg-black/65 text-white flex items-center justify-center border border-white/60">
           <Play className="w-3 h-3 fill-white mr-0.5" />
         </span>
@@ -186,3 +260,4 @@ export const GalleryThumbnailContent: React.FC<GalleryThumbnailContentProps> = (
     </span>
   );
 };
+
