@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Quote, FileText, Image as ImageIcon, ExternalLink, ZoomIn } from 'lucide-react';
 import { ReviewItem } from '../types';
 import FormattedText from './FormattedText';
@@ -9,19 +9,42 @@ interface ReviewModalProps {
   type?: 'hosting' | 'speeches' | 'all' | 'prayers';
 }
 
+function encodePathSegments(path: string): string {
+  return path
+    .split('/')
+    .map((segment) => {
+      if (!segment) return '';
+      let decoded = segment;
+      try {
+        decoded = decodeURIComponent(segment);
+      } catch {
+        decoded = segment;
+      }
+      return encodeURIComponent(decoded).replace(/'/g, '%27');
+    })
+    .join('/');
+}
+
 function normalizeAttachmentUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim();
   if (!trimmed) return '';
-  if (
-    trimmed.startsWith('/') ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('data:') ||
-    trimmed.startsWith('blob:')
-  ) {
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
     return trimmed;
   }
-  return `/${trimmed}`;
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    try {
+      const parsed = new URL(trimmed);
+      parsed.pathname = encodePathSegments(parsed.pathname);
+      return parsed.toString();
+    } catch {
+      return trimmed;
+    }
+  }
+  const withLeadingSlash = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  const [pathAndQuery, hash = ''] = withLeadingSlash.split('#');
+  const [pathname, query = ''] = pathAndQuery.split('?');
+  const encodedPath = encodePathSegments(pathname);
+  return `${encodedPath}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`;
 }
 
 export const ReviewModal: React.FC<ReviewModalProps> = ({
@@ -30,6 +53,10 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   type = 'hosting',
 }) => {
   const [imageModalOpen, setImageModalOpen] = useState(false);
+
+  useEffect(() => {
+    setImageModalOpen(false);
+  }, [review?.id]);
 
   if (!review) return null;
 
@@ -57,14 +84,6 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
     : isPrayers
     ? 'bg-[#0284c7] hover:bg-[#0369a1] text-white shadow-md shadow-[#0284c7]/25'
     : 'bg-[#18457c] hover:bg-[#123662] text-white shadow-md shadow-[#18457c]/25';
-
-  const handleAttachmentClick = () => {
-    if (attachmentType === 'pdf') {
-      window.open(attachmentUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      setImageModalOpen(true);
-    }
-  };
 
   return (
     <>
@@ -124,25 +143,29 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
           {/* Optional Attachment Button - Centered */}
           {hasAttachment && (
             <div className="pt-2 flex justify-center">
-              <button
-                type="button"
-                onClick={handleAttachmentClick}
-                className={`w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md ${themeButtonClass}`}
-              >
-                {attachmentType === 'pdf' ? (
-                  <>
-                    <FileText className="w-4 h-4" />
-                    <span>לקריאת ההמלצה המלאה</span>
-                    <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                  </>
-                ) : (
-                  <>
-                    <ImageIcon className="w-4 h-4" />
-                    <span>לקריאת ההמלצה המלאה</span>
-                    <ZoomIn className="w-3.5 h-3.5 opacity-80" />
-                  </>
-                )}
-              </button>
+              {attachmentType === 'pdf' ? (
+                <a
+                  href={attachmentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className={`w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md ${themeButtonClass}`}
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>לקריאת ההמלצה המלאה</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setImageModalOpen(true)}
+                  className={`w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md ${themeButtonClass}`}
+                >
+                  <ImageIcon className="w-4 h-4" />
+                  <span>לקריאת ההמלצה המלאה</span>
+                  <ZoomIn className="w-3.5 h-3.5 opacity-80" />
+                </button>
+              )}
             </div>
           )}
 
