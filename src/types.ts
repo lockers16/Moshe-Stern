@@ -9,6 +9,7 @@ export interface GalleryEventItem {
   categories: string; // Comma-separated category names (e.g. "טקסים לעיריית ירושלים, הנחיית מופעים")
   folder?: string;
   images: string[];
+  videos?: string[];
 }
 
 export interface GalleryItem {

@@ -18,7 +18,13 @@ import { GalleryEventItem, ReviewItem } from '../types';
 import { ReviewModal } from './ReviewModal';
 import { ReviewCard } from './ReviewCard';
 import FormattedText from './FormattedText';
-import { GalleryCoverImage } from './GalleryCoverImage';
+import { getEventMedia, getMediaCounts, getCoverMedia } from '../utils/galleryMedia';
+import {
+  MediaCountBadge,
+  GalleryCardCover,
+  GalleryStageItem,
+  GalleryThumbnailContent,
+} from './GalleryLightboxMedia';
 
 interface PrayersHomeProps {
   onNavigate: (tabId: string) => void;
@@ -72,24 +78,29 @@ export const PrayersHome: React.FC<PrayersHomeProps> = ({ onNavigate }) => {
     setCurrentImageIndex(0);
   };
 
+  const selectedMedia = useMemo(
+    () => (selectedEvent ? getEventMedia(selectedEvent) : []),
+    [selectedEvent]
+  );
+
   const handleNextImage = useCallback(
     (e?: React.MouseEvent) => {
       e?.stopPropagation();
-      if (!selectedEvent || selectedEvent.images.length <= 1) return;
-      setCurrentImageIndex((prev) => (prev + 1) % selectedEvent.images.length);
+      if (selectedMedia.length <= 1) return;
+      setCurrentImageIndex((prev) => (prev + 1) % selectedMedia.length);
     },
-    [selectedEvent]
+    [selectedMedia.length]
   );
 
   const handlePrevImage = useCallback(
     (e?: React.MouseEvent) => {
       e?.stopPropagation();
-      if (!selectedEvent || selectedEvent.images.length <= 1) return;
+      if (selectedMedia.length <= 1) return;
       setCurrentImageIndex(
-        (prev) => (prev - 1 + selectedEvent.images.length) % selectedEvent.images.length
+        (prev) => (prev - 1 + selectedMedia.length) % selectedMedia.length
       );
     },
-    [selectedEvent]
+    [selectedMedia.length]
   );
 
   useEffect(() => {
@@ -220,10 +231,9 @@ export const PrayersHome: React.FC<PrayersHomeProps> = ({ onNavigate }) => {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {filteredEvents.map((item) => {
-                const photoCount = item.images?.length || 1;
-                const coverImage =
-                  item.images?.[0] ||
-                  'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80';
+                const mediaList = getEventMedia(item);
+                const { photoCount, videoCount } = getMediaCounts(mediaList);
+                const coverMedia = getCoverMedia(mediaList);
 
                 return (
                   <div
@@ -231,21 +241,18 @@ export const PrayersHome: React.FC<PrayersHomeProps> = ({ onNavigate }) => {
                     onClick={() => openEventModal(item)}
                     className="group relative rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-2xl transition-all duration-300 border border-[#0ea5e9]/25 hover:border-[#18457c]/40 cursor-pointer flex flex-col"
                   >
-                    {/* Cover Image Container */}
+                    {/* Cover Image / Video Container */}
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#18457c]">
-                      <GalleryCoverImage
-                        src={coverImage}
+                      <GalleryCardCover
+                        media={coverMedia}
                         alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        imgClassName="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#112b4e]/85 via-[#112b4e]/20 to-transparent opacity-60 group-hover:opacity-85 transition-opacity" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#112b4e]/85 via-[#112b4e]/20 to-transparent opacity-60 group-hover:opacity-85 transition-opacity pointer-events-none" />
 
-                      {/* Photo count indicator */}
+                      {/* Media count indicator */}
                       <div className="absolute top-3.5 right-3.5 z-10">
-                        <span className="px-3 py-1 bg-[#18457c]/90 text-white backdrop-blur-md text-xs font-bold rounded-full border border-[#7dd3fc]/40 flex items-center gap-1.5 shadow-sm">
-                          <Images className="w-3.5 h-3.5 text-[#7dd3fc]" />
-                          <span>{photoCount === 1 ? 'תמונה אחת' : `${photoCount} תמונות`}</span>
-                        </span>
+                        <MediaCountBadge photoCount={photoCount} videoCount={videoCount} variant="prayers" />
                       </div>
 
                       {/* Hover action button */}
@@ -423,60 +430,73 @@ export const PrayersHome: React.FC<PrayersHomeProps> = ({ onNavigate }) => {
               </button>
             </div>
 
-            {/* Main Image Stage */}
-            <div className="relative bg-[#0d223c] flex items-center justify-center min-h-[320px] sm:min-h-[420px] max-h-[55vh] overflow-hidden select-none">
-              <img
-                src={selectedEvent.images[currentImageIndex] || selectedEvent.images[0]}
-                alt={`${selectedEvent.title} - תמונה ${currentImageIndex + 1}`}
-                className="max-h-[55vh] w-auto max-w-full object-contain transition-all duration-300"
-              />
+            {/* Main Media Stage */}
+            {(() => {
+              const safeIndex = selectedMedia.length > 0 ? Math.min(currentImageIndex, selectedMedia.length - 1) : 0;
+              const currentMedia = selectedMedia[safeIndex];
+              if (!currentMedia) return null;
 
-              {selectedEvent.images.length > 1 && (
+              return (
                 <>
-                  <button
-                    onClick={handlePrevImage}
-                    aria-label="תמונה קודמת"
-                    className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-transform hover:scale-110 cursor-pointer z-10"
-                  >
-                    <ChevronRight className="w-6 h-6" />
-                  </button>
-                  <button
-                    onClick={handleNextImage}
-                    aria-label="תמונה הבאה"
-                    className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-transform hover:scale-110 cursor-pointer z-10"
-                  >
-                    <ChevronLeft className="w-6 h-6" />
-                  </button>
+                  <div className="relative bg-[#0d223c] flex items-center justify-center min-h-[320px] sm:min-h-[420px] max-h-[55vh] overflow-hidden select-none">
+                    <GalleryStageItem media={currentMedia} title={selectedEvent.title} index={safeIndex} />
+
+                    {selectedMedia.length > 1 && (
+                      <>
+                        <button
+                          onClick={handlePrevImage}
+                          aria-label="פריט קודם"
+                          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-transform hover:scale-110 cursor-pointer z-10"
+                        >
+                          <ChevronRight className="w-6 h-6" />
+                        </button>
+                        <button
+                          onClick={handleNextImage}
+                          aria-label="פריט הבא"
+                          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-transform hover:scale-110 cursor-pointer z-10"
+                        >
+                          <ChevronLeft className="w-6 h-6" />
+                        </button>
+                      </>
+                    )}
+
+                    {/* Counter Pill (overlay for images only so it never blocks video controls) */}
+                    {!currentMedia.isVideo && (
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-sm">
+                        תמונה {safeIndex + 1} מתוך {selectedMedia.length}
+                      </div>
+                    )}
+                  </div>
+
+                  {currentMedia.isVideo && (
+                    <div className="bg-[#0d223c] py-2 flex justify-center border-t border-white/10">
+                      <span className="px-3 py-1 rounded-full bg-black/50 text-white text-xs font-semibold">
+                        סרטון {safeIndex + 1} מתוך {selectedMedia.length}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Thumbnail Strip */}
+                  {selectedMedia.length > 1 && (
+                    <div className="px-4 py-3 bg-[#f0f9ff] border-t border-[#0ea5e9]/15 flex items-center justify-center gap-2 overflow-x-auto hide-scrollbar">
+                      {selectedMedia.map((mediaItem, idx) => (
+                        <button
+                          key={`${mediaItem.url}-${idx}`}
+                          onClick={() => setCurrentImageIndex(idx)}
+                          className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                            safeIndex === idx
+                              ? 'border-[#0284c7] scale-105 shadow-md ring-2 ring-[#7dd3fc]'
+                              : 'border-transparent opacity-65 hover:opacity-100'
+                          }`}
+                        >
+                          <GalleryThumbnailContent media={mediaItem} index={idx} />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </>
-              )}
-
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-sm">
-                תמונה {currentImageIndex + 1} מתוך {selectedEvent.images.length}
-              </div>
-            </div>
-
-            {/* Thumbnail Strip */}
-            {selectedEvent.images.length > 1 && (
-              <div className="px-4 py-3 bg-[#f0f9ff] border-t border-[#0ea5e9]/15 flex items-center justify-center gap-2 overflow-x-auto hide-scrollbar">
-                {selectedEvent.images.map((imgUrl, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentImageIndex(idx)}
-                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                      currentImageIndex === idx
-                        ? 'border-[#0284c7] scale-105 shadow-md ring-2 ring-[#7dd3fc]'
-                        : 'border-transparent opacity-65 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={imgUrl}
-                      alt={`תמונה ממוזערת ${idx + 1}`}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
+              );
+            })()}
 
             {/* Event Description */}
             {selectedEvent.description && selectedEvent.description.trim() !== '' && (
